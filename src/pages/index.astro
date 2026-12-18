@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profil, tautan, keahlian, proyek } from '../data/profil';
+
+const tahun = new Date().getFullYear();
+---
+
+<Layout title={`${profil.nama} · ${profil.peran}`} description={profil.bio}>
+	<main>
+		<header class="hero">
+			<div class="avatar" aria-hidden="true">{profil.nama.charAt(0)}</div>
+			<h1>{profil.nama}</h1>
+			<p class="peran">{profil.peran} · {profil.lokasi}</p>
+			<p class="bio">{profil.bio}</p>
+			<nav class="tautan">
+				{tautan.map((t) => <a href={t.url} target="_blank" rel="noopener">{t.label}</a>)}
+			</nav>
+		</header>
+
+		<section>
+			<h2>Keahlian</h2>
+			<ul class="chips">
+				{keahlian.map((k) => <li>{k}</li>)}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Proyek</h2>
+			<div class="grid">
+				{
+					proyek.map((p) => (
+						<article class="kartu">
+							<h3>
+								{p.url ? (
+									<a href={p.url} target="_blank" rel="noopener">{p.judul}</a>
+								) : (
+									p.judul
+								)}
+							</h3>
+							<p>{p.deskripsi}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<footer>© {tahun} {profil.nama} · Dibuat dengan Astro</footer>
+	</main>
+</Layout>
+
+<style>
+	main {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: 4rem 1.25rem 3rem;
+	}
+	.hero {
+		text-align: center;
+		margin-bottom: 3.5rem;
+	}
+	.avatar {
+		width: 5.5rem;
+		height: 5.5rem;
+		margin: 0 auto 1rem;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		font-size: 2.25rem;
+		font-weight: 700;
+		color: #fff;
+		background: var(--accent);
+	}
+	h1 {
+		margin: 0;
+		font-size: 2.25rem;
+		letter-spacing: -0.02em;
+	}
+	.peran {
+		margin: 0.25rem 0 1rem;
+		color: var(--muted);
+	}
+	.bio {
+		max-width: 34rem;
+		margin: 0 auto 1.25rem;
+	}
+	.tautan {
+		display: flex;
+		gap: 0.75rem;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+	.tautan a {
+		padding: 0.4rem 1rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+		text-decoration: none;
+		font-weight: 500;
+	}
+	.tautan a:hover {
+		border-color: var(--accent);
+	}
+	section {
+		margin-bottom: 2.75rem;
+	}
+	h2 {
+		font-size: 1.15rem;
+		margin: 0 0 1rem;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.chips {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.chips li {
+		padding: 0.25rem 0.8rem;
+		border-radius: 999px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		font-size: 0.9rem;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+		gap: 1rem;
+	}
+	.kartu {
+		padding: 1.1rem 1.25rem;
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+		background: var(--surface);
+	}
+	.kartu h3 {
+		margin: 0 0 0.35rem;
+		font-size: 1.05rem;
+	}
+	.kartu p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+	footer {
+		text-align: center;
+		color: var(--muted);
+		font-size: 0.85rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+</style>
