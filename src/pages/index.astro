@@ -1,62 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DaftarTulisan from '../components/DaftarTulisan.astro';
 import { profil, tautan, keahlian, proyek } from '../data/profil';
+import { ambilTulisan } from '../lib/blog';
 
-const tahun = new Date().getFullYear();
+const terbaru = (await ambilTulisan()).slice(0, 3);
 ---
 
 <Layout title={`${profil.nama} · ${profil.peran}`} description={profil.bio}>
-	<main>
-		<header class="hero">
-			<div class="avatar" aria-hidden="true">{profil.nama.charAt(0)}</div>
-			<h1>{profil.nama}</h1>
-			<p class="peran">{profil.peran} · {profil.lokasi}</p>
-			<p class="bio">{profil.bio}</p>
-			<nav class="tautan">
-				{tautan.map((t) => <a href={t.url} target="_blank" rel="noopener">{t.label}</a>)}
-			</nav>
-		</header>
+	<header class="hero">
+		<div class="avatar" aria-hidden="true">{profil.nama.charAt(0)}</div>
+		<h1>{profil.nama}</h1>
+		<p class="peran">{profil.peran} · {profil.lokasi}</p>
+		<p class="bio">{profil.bio}</p>
+		<nav class="tautan">
+			{tautan.map((t) => <a href={t.url} target="_blank" rel="noopener">{t.label}</a>)}
+			<a href="/tentang/">Tentang aku →</a>
+		</nav>
+	</header>
 
-		<section>
-			<h2>Keahlian</h2>
-			<ul class="chips">
-				{keahlian.map((k) => <li>{k}</li>)}
-			</ul>
-		</section>
+	<section>
+		<h2>Keahlian</h2>
+		<ul class="chips">{keahlian.map((k) => <li>{k}</li>)}</ul>
+	</section>
 
-		<section>
-			<h2>Proyek</h2>
-			<div class="grid">
-				{
-					proyek.map((p) => (
-						<article class="kartu">
-							<h3>
-								{p.url ? (
-									<a href={p.url} target="_blank" rel="noopener">{p.judul}</a>
-								) : (
-									p.judul
-								)}
-							</h3>
-							<p>{p.deskripsi}</p>
-						</article>
-					))
-				}
-			</div>
-		</section>
+	<section>
+		<h2>Proyek</h2>
+		<div class="grid">
+			{
+				proyek.map((p) => (
+					<article class="kartu">
+						<h3>
+							{p.url ? (
+								<a href={p.url} target="_blank" rel="noopener">{p.judul}</a>
+							) : (
+								p.judul
+							)}
+						</h3>
+						<p>{p.deskripsi}</p>
+					</article>
+				))
+			}
+		</div>
+	</section>
 
-		<footer>© {tahun} {profil.nama} · Dibuat dengan Astro</footer>
-	</main>
+	<section>
+		<div class="judul-baris">
+			<h2>Tulisan Terbaru</h2>
+			<a href="/blog/">Lihat semua →</a>
+		</div>
+		<DaftarTulisan tulisan={terbaru} />
+	</section>
 </Layout>
 
 <style>
-	main {
-		max-width: 46rem;
-		margin: 0 auto;
-		padding: 4rem 1.25rem 3rem;
-	}
 	.hero {
 		text-align: center;
-		margin-bottom: 3.5rem;
+		margin: 1rem 0 3.5rem;
 	}
 	.avatar {
 		width: 5.5rem;
@@ -100,30 +100,6 @@ const tahun = new Date().getFullYear();
 	.tautan a:hover {
 		border-color: var(--accent);
 	}
-	section {
-		margin-bottom: 2.75rem;
-	}
-	h2 {
-		font-size: 1.15rem;
-		margin: 0 0 1rem;
-		padding-bottom: 0.4rem;
-		border-bottom: 1px solid var(--line);
-	}
-	.chips {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-	.chips li {
-		padding: 0.25rem 0.8rem;
-		border-radius: 999px;
-		background: var(--surface);
-		border: 1px solid var(--line);
-		font-size: 0.9rem;
-	}
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -144,11 +120,19 @@ const tahun = new Date().getFullYear();
 		color: var(--muted);
 		font-size: 0.95rem;
 	}
-	footer {
-		text-align: center;
-		color: var(--muted);
-		font-size: 0.85rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--line);
+	.judul-baris {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--line);
+		margin-bottom: 1rem;
+	}
+	.judul-baris h2 {
+		border: 0;
+		margin: 0;
+	}
+	.judul-baris a {
+		font-size: 0.9rem;
+		text-decoration: none;
 	}
 </style>

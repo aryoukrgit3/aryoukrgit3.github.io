@@ -27,3 +27,24 @@ export const proyek = [
 		url: '',
 	},
 ];
+
+// Dipakai di halaman /tentang
+export const tentang = {
+	pembuka:
+		'Aku senang membangun hal-hal kecil di web dan belajar dari setiap prosesnya. Website ini jadi tempatku mencatat perjalanan belajar, menyimpan proyek, dan berbagi tulisan.',
+	minat: ['Pengembangan web', 'Desain antarmuka', 'Open source', 'Menulis catatan belajar'],
+	// Urutkan dari yang terbaru. Ganti dengan perjalananmu sendiri.
+	perjalanan: [
+		{
+			waktu: 'Desember 2026',
+			judul: 'Meluncurkan website pribadi',
+			keterangan: 'Membangun situs ini dengan Astro dan mempublikasikannya lewat GitHub Pages.',
+		},
+		{
+			waktu: '20XX',
+			judul: 'Mulai belajar pemrograman',
+			keterangan: 'Ceritakan kapan dan bagaimana kamu mulai belajar.',
+		},
+	],
+	sedangDipelajari: ['Astro lebih dalam', 'TypeScript', 'Desain responsif'],
+};

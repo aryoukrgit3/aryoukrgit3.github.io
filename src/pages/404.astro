@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profil } from '../data/profil';
+---
+
+<Layout title={`Halaman tidak ditemukan · ${profil.nama}`}>
+	<div class="kosong">
+		<p class="kode">404</p>
+		<h1>Halaman tidak ditemukan</h1>
+		<p>Halaman yang kamu cari mungkin sudah dipindah atau tidak pernah ada.</p>
+		<a href="/">← Kembali ke beranda</a>
+	</div>
+</Layout>
+
+<style>
+	.kosong {
+		text-align: center;
+		padding: 3rem 0;
+	}
+	.kode {
+		font-size: 4rem;
+		font-weight: 800;
+		margin: 0;
+		color: var(--accent);
+	}
+	h1 {
+		margin: 0 0 0.5rem;
+	}
+</style>

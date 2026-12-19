@@ -1,0 +1,68 @@
+---
+import { profil } from '../data/profil';
+
+const menu = [
+	{ label: 'Beranda', href: '/' },
+	{ label: 'Tentang', href: '/tentang/' },
+	{ label: 'Blog', href: '/blog/' },
+];
+
+const path = Astro.url.pathname;
+const aktif = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="nav">
+	<div class="isi">
+		<a href="/" class="logo">{profil.nama}</a>
+		<nav>
+			{
+				menu.map((m) => (
+					<a href={m.href} aria-current={aktif(m.href) ? 'page' : undefined}>
+						{m.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>
+
+<style>
+	.nav {
+		border-bottom: 1px solid var(--line);
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
+		backdrop-filter: blur(8px);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+	.isi {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: 0.8rem 1.25rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.logo {
+		font-weight: 700;
+		color: var(--text);
+		text-decoration: none;
+	}
+	nav {
+		display: flex;
+		gap: 1.1rem;
+	}
+	nav a {
+		color: var(--muted);
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+	nav a:hover,
+	nav a[aria-current='page'] {
+		color: var(--accent);
+	}
+	nav a[aria-current='page'] {
+		font-weight: 600;
+	}
+</style>
