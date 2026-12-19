@@ -1,0 +1,198 @@
+---
+import { supabase } from '../data/supabase';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<form
+	class="form"
+	data-form-kontak
+	data-url={`${supabase.url}/rest/v1/${supabase.tabel}`}
+	data-key={supabase.publishableKey}
+	data-lang={lang}
+	data-mengirim={tr('form.mengirim')}
+	data-sukses={tr('form.sukses')}
+	data-gagal={tr('form.gagal')}
+	novalidate
+>
+	<p class="judul"><span aria-hidden="true">&gt;</span> {tr('form.judul')}</p>
+
+	<label>
+		<span>{tr('form.nama')}</span>
+		<input name="nama" type="text" required maxlength="100" autocomplete="name" placeholder={tr('form.phNama')} />
+	</label>
+	<label>
+		<span>{tr('form.email')}</span>
+		<input name="email" type="email" required maxlength="200" autocomplete="email" placeholder={tr('form.phEmail')} />
+	</label>
+	<label>
+		<span>{tr('form.pesan')}</span>
+		<textarea name="pesan" required maxlength="5000" rows="5" placeholder={tr('form.phPesan')}></textarea>
+	</label>
+
+	<!-- Jebakan bot: manusia tidak melihat kolom ini -->
+	<label class="jebakan" aria-hidden="true">
+		Website <input name="website" type="text" tabindex="-1" autocomplete="off" />
+	</label>
+
+	<button class="tombol tombol-utama" type="submit">{tr('form.kirim')}</button>
+	<p class="status" role="status" aria-live="polite"></p>
+	<p class="privasi">{tr('form.privasi')}</p>
+</form>
+
+<script>
+	document.querySelectorAll<HTMLFormElement>('[data-form-kontak]').forEach((form) => {
+		const tombol = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const status = form.querySelector<HTMLElement>('.status')!;
+		const d = form.dataset;
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (!form.reportValidity()) return;
+
+			const data = new FormData(form);
+			// Bot biasanya mengisi kolom tersembunyi: pura-pura sukses, jangan kirim.
+			if (String(data.get('website') ?? '').trim() !== '') {
+				form.reset();
+				status.textContent = d.sukses ?? '';
+				status.dataset.jenis = 'sukses';
+				return;
+			}
+
+			const isi = {
+				nama: String(data.get('nama') ?? '').trim(),
+				email: String(data.get('email') ?? '').trim(),
+				pesan: String(data.get('pesan') ?? '').trim(),
+				bahasa: d.lang,
+			};
+
+			const label = tombol.textContent;
+			tombol.disabled = true;
+			tombol.textContent = d.mengirim ?? '…';
+			status.textContent = '';
+			delete status.dataset.jenis;
+
+			try {
+				const res = await fetch(d.url!, {
+					method: 'POST',
+					headers: {
+						apikey: d.key!,
+						'Content-Type': 'application/json',
+						Prefer: 'return=minimal',
+					},
+					body: JSON.stringify(isi),
+				});
+				if (!res.ok) throw new Error(String(res.status));
+				form.reset();
+				status.textContent = d.sukses ?? '';
+				status.dataset.jenis = 'sukses';
+			} catch {
+				status.textContent = d.gagal ?? '';
+				status.dataset.jenis = 'gagal';
+			} finally {
+				tombol.disabled = false;
+				tombol.textContent = label;
+			}
+		});
+	});
+</script>
+
+<style>
+	.form {
+		display: grid;
+		gap: 1rem;
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border-radius: var(--radius);
+		background: rgb(10 15 17 / 0.85);
+		border: 1px solid rgb(0 255 156 / 0.25);
+		box-shadow: 0 0 40px -16px rgb(0 255 156 / 0.4);
+		text-align: left;
+		backdrop-filter: blur(6px);
+	}
+	.judul {
+		margin: 0;
+		font-family: var(--mono);
+		font-weight: 700;
+		color: var(--judul);
+	}
+	.judul span {
+		color: var(--biru-muda);
+	}
+	label {
+		display: grid;
+		gap: 0.35rem;
+	}
+	label span {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.75rem 0.9rem;
+		border-radius: 0.4rem;
+		border: 1px solid var(--line);
+		background: var(--navy-dalam);
+		color: var(--judul);
+		font: inherit;
+		font-size: 0.97rem;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+	}
+	textarea {
+		resize: vertical;
+		min-height: 7.5rem;
+	}
+	input::placeholder,
+	textarea::placeholder {
+		color: #4d5f58;
+	}
+	input:focus,
+	textarea:focus {
+		outline: none;
+		border-color: var(--biru-muda);
+		box-shadow: 0 0 0 3px rgb(0 255 156 / 0.15);
+	}
+	input:user-invalid,
+	textarea:user-invalid {
+		border-color: var(--magenta);
+	}
+	.jebakan {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	button[disabled] {
+		opacity: 0.65;
+		cursor: progress;
+		transform: none;
+	}
+	.status {
+		margin: 0;
+		min-height: 1.4em;
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+	.status[data-jenis='sukses'] {
+		color: var(--biru-muda);
+	}
+	.status[data-jenis='gagal'] {
+		color: var(--magenta);
+	}
+	.privasi {
+		margin: -0.5rem 0 0;
+		font-size: 0.8rem;
+		color: var(--muted);
+	}
+</style>

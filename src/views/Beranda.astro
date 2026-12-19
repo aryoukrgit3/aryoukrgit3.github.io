@@ -1,9 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Ilustrasi from '../components/Ilustrasi.astro';
+import FotoProfil from '../components/FotoProfil.astro';
 import Kontak from '../components/Kontak.astro';
 import DaftarTulisan from '../components/DaftarTulisan.astro';
-import { profil, tautan, nilai, keahlian, proyek } from '../data/profil';
+import { profil, tentang, keahlian, proyek, klien, kategoriInsights, kolaborasi } from '../data/profil';
 import { ambilTulisan } from '../lib/blog';
 import { lain, rute, t, type Lang } from '../i18n/ui';
 
@@ -13,48 +13,110 @@ interface Props {
 const { lang } = Astro.props;
 const tr = t(lang);
 const terbaru = (await ambilTulisan(lang)).slice(0, 3);
+const no = (i: number) => String(i + 1).padStart(2, '0');
+
+const ikonKeahlian = [
+	// Bitcoin
+	'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.4 11.3c0 1.9-1.4 2.9-3.4 3v1.4h-1.2v-1.4h-.9v1.4H8.7v-1.4H7.4l.2-1.4h.8c.3 0 .5-.2.5-.5V9.3c0-.3-.2-.5-.5-.5h-.8V7.4h1.3V6h1.2v1.4h.9V6h1.2v1.4c1.6.2 2.7 1 2.7 2.4 0 .8-.4 1.4-1 1.7.9.3 1.5 1 1.5 1.8ZM10.2 9v2.3h1.4c.8 0 1.3-.4 1.3-1.1S12.4 9 11.6 9h-1.4Zm1.6 3.6h-1.6V15h1.6c.9 0 1.5-.4 1.5-1.2s-.6-1.2-1.5-1.2Z',
+	// Grafik keuangan
+	'M3 3v18h18v-2H5V3H3Zm16.3 3.3-5.3 5.3-3-3-4.7 4.7 1.4 1.4 3.3-3.3 3 3 6.7-6.7-1.4-1.4Z',
+	// AI chip
+	'M9 2v2H7a3 3 0 0 0-3 3v2H2v2h2v2H2v2h2v2a3 3 0 0 0 3 3h2v2h2v-2h2v2h2v-2h2a3 3 0 0 0 3-3v-2h2v-2h-2v-2h2V9h-2V7a3 3 0 0 0-3-3h-2V2h-2v2h-2V2H9Zm-2 4h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm2 3v6h6V9H9Z',
+	// Pertumbuhan
+	'M16 6l2.3 2.3-4.9 4.9-4-4L2 16.6 3.4 18l6-6 4 4 6.3-6.3L22 12V6h-6Z',
+];
 ---
 
-<Layout lang={lang} title={`${profil.nama} · ${profil.peran[lang]}`} alt={rute.home[lain(lang)]}>
-	<!-- HERO -->
+<Layout lang={lang} title={`${profil.nama} · ${profil.gelar[lang]}`} alt={rute.home[lain(lang)]}>
+	<!-- 01. HOME -->
 	<section class="hero">
+		<svg class="grafik" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+			<defs>
+				<linearGradient id="grafik-isi" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stop-color="#00ff9c" stop-opacity="0.22"></stop>
+					<stop offset="1" stop-color="#00ff9c" stop-opacity="0"></stop>
+				</linearGradient>
+			</defs>
+			<path d="M0 520 L120 500 L220 515 L340 450 L460 470 L580 380 L700 400 L820 300 L940 320 L1060 210 L1200 160 L1200 600 L0 600 Z" fill="url(#grafik-isi)"></path>
+			<polyline class="garis" points="0,520 120,500 220,515 340,450 460,470 580,380 700,400 820,300 940,320 1060,210 1200,160" fill="none" stroke="#00ff9c" stroke-width="2"></polyline>
+		</svg>
+
 		<div class="wadah hero-grid">
-			<div class="hero-teks">
-				<p class="halo">{tr('hero.halo')}</p>
-				<h1><span class="nama">{profil.nama}</span></h1>
-				<p class="peran">{profil.peran[lang]} · {profil.lokasi[lang]}</p>
-				<p class="tagline">{profil.tagline[lang]}</p>
-				<p class="bio">{profil.bio[lang]}</p>
-				<div class="cta">
-					<a class="tombol tombol-emas" href="#proyek">{tr('hero.ctaProyek')}</a>
-					<a class="tombol tombol-garis" href="#kontak">{tr('hero.ctaKontak')}</a>
-				</div>
-				<div class="sosial">
-					{tautan.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
-					<a href={`mailto:${profil.email}`}>{profil.email}</a>
-				</div>
+			<div class="hero-foto">
+				<FotoProfil alt={tr('hero.foto')} />
 			</div>
-			<div class="hero-gambar">
-				<Ilustrasi label={tr('hero.gambar')} class="ilustrasi" />
+			<div class="hero-teks">
+				<p class="prompt" aria-hidden="true"><span>$</span> whoami</p>
+				<p class="bidang">
+					{profil.bidang.map((b, i) => <span>{i > 0 && <span class="pemisah" aria-hidden="true">•</span>}{b}</span>)}
+				</p>
+				<h1 class="glitch" data-teks={profil.nama}>{profil.nama}</h1>
+				<p class="gelar">{profil.gelar[lang]}</p>
+				<p class="tagline kursor">{profil.tagline[lang]}</p>
+				<p class="intro">{profil.intro[lang]}</p>
+				<div class="cta">
+					<a class="tombol tombol-utama" href={profil.telegram.url} target="_blank" rel="noopener">
+						{tr('hero.ctaUtama')} ↗
+					</a>
+					<a class="tombol tombol-garis" href="#expertise">{tr('hero.ctaKedua')}</a>
+				</div>
 			</div>
 		</div>
-		<svg class="gelombang" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-			<path d="M0 80 L0 40 C240 0 480 0 720 30 C960 60 1200 60 1440 20 L1440 80 Z" fill="var(--bg)"></path>
-		</svg>
 	</section>
 
-	<!-- NILAI -->
-	<section class="bagian">
+	<!-- MANIFESTO -->
+	<section class="manifesto">
 		<div class="wadah">
-			<span class="eyebrow">{tr('nilai.eyebrow')}</span>
-			<h2 class="judul-bagian">{tr('nilai.judul')}</h2>
-			<div class="nilai">
+			<p class="manifesto-label" aria-hidden="true">// {tr('manifesto.label')}</p>
+			<blockquote>
+				<p lang="en">"Privacy is necessary for an open society in the electronic age."</p>
+				{lang === 'id' && <p class="terjemahan">{tr('manifesto.terjemahan')}</p>}
+				<footer>— Eric Hughes, <cite>A Cypherpunk's Manifesto</cite> (1993)</footer>
+			</blockquote>
+		</div>
+	</section>
+
+	<!-- 02. ABOUT -->
+	<section class="bagian bagian-putih" id="about">
+		<div class="wadah tentang">
+			<div>
+				<span class="eyebrow"><span class="no">02</span>{tr('about.eyebrow')}</span>
+				<h2 class="judul-bagian">{tr('about.judul')}</h2>
+				{tentang.paragraf[lang].map((p) => <p class="paragraf">{p}</p>)}
+			</div>
+			<ol class="peran">
 				{
-					nilai.map((n, i) => (
-						<article class="kartu-nilai">
-							<span class="nomor">{String(i + 1).padStart(2, '0')}</span>
-							<h3>{n.judul[lang]}</h3>
-							<p>{n.teks[lang]}</p>
+					tentang.peran.map((p, i) => (
+						<li>
+							<span class="peran-no">{no(i)}</span>
+							<div>
+								<h3>{p.judul[lang]}</h3>
+								<p>{p.teks[lang]}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<!-- 03. EXPERTISE -->
+	<section class="bagian" id="expertise">
+		<div class="wadah">
+			<span class="eyebrow"><span class="no">03</span>{tr('expertise.eyebrow')}</span>
+			<h2 class="judul-bagian">{tr('expertise.judul')}</h2>
+			<div class="grid-kartu keahlian">
+				{
+					keahlian.map((k, i) => (
+						<article class="kartu">
+							<div class="ikon">
+								<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+									<path d={ikonKeahlian[i]} />
+								</svg>
+							</div>
+							<span class="kartu-no">{no(i)}</span>
+							<h3>{k.judul[lang]}</h3>
+							<p>{k.teks[lang]}</p>
 						</article>
 					))
 				}
@@ -62,31 +124,22 @@ const terbaru = (await ambilTulisan(lang)).slice(0, 3);
 		</div>
 	</section>
 
-	<!-- KEAHLIAN -->
-	<section class="bagian bagian-putih">
+	<!-- 04. PROJECTS -->
+	<section class="bagian bagian-gelap" id="projects">
 		<div class="wadah">
-			<span class="eyebrow">{tr('keahlian.eyebrow')}</span>
-			<h2 class="judul-bagian">{tr('keahlian.judul')}</h2>
-			<ul class="chips">{keahlian.map((k) => <li>{k}</li>)}</ul>
-		</div>
-	</section>
-
-	<!-- PROYEK -->
-	<section class="bagian" id="proyek">
-		<div class="wadah">
-			<span class="eyebrow">{tr('proyek.eyebrow')}</span>
-			<h2 class="judul-bagian">{tr('proyek.judul')}</h2>
+			<span class="eyebrow"><span class="no">04</span>{tr('projects.eyebrow')}</span>
+			<h2 class="judul-bagian">{tr('projects.judul')}</h2>
 			<div class="proyek">
 				{
 					proyek.map((p) => (
 						<article class="kartu-proyek">
-							<h3>{p.judul[lang]}</h3>
-							<p>{p.deskripsi[lang]}</p>
-							<ul class="tag">{p.tag.map((x) => <li>{x}</li>)}</ul>
-							{p.url ? (
-								<a href={p.url} target="_blank" rel="noopener">{tr('proyek.lihat')}</a>
-							) : (
-								<span class="segera">{tr('proyek.segera')}</span>
+							<span class="tag">{p.tag}</span>
+							<h3>{p.nama}</h3>
+							<p>{p.posisi[lang]}</p>
+							{p.url && (
+								<a href={p.url} target="_blank" rel="noopener">
+									{tr('projects.kunjungi')}
+								</a>
 							)}
 						</article>
 					))
@@ -95,49 +148,119 @@ const terbaru = (await ambilTulisan(lang)).slice(0, 3);
 		</div>
 	</section>
 
-	<!-- BLOG -->
+	<!-- TARGET MARKET -->
 	<section class="bagian bagian-putih">
+		<div class="wadah">
+			<span class="eyebrow">{tr('klien.eyebrow')}</span>
+			<h2 class="judul-bagian">{tr('klien.judul')}</h2>
+			<ul class="klien">
+				{
+					klien.map((k) => (
+						<li>
+							<h3>{k.judul[lang]}</h3>
+							<p>{k.teks[lang]}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<!-- 05. INSIGHTS -->
+	<section class="bagian" id="insights">
 		<div class="wadah">
 			<div class="judul-baris">
 				<div>
-					<span class="eyebrow">{tr('blog.eyebrow')}</span>
-					<h2 class="judul-bagian">{tr('blog.judul')}</h2>
+					<span class="eyebrow"><span class="no">05</span>{tr('insights.eyebrow')}</span>
+					<h2 class="judul-bagian">{tr('insights.judul')}</h2>
 				</div>
-				<a href={rute.blog[lang]}>{tr('blog.semua')}</a>
+				<a href={rute.insights[lang]}>{tr('insights.semua')}</a>
 			</div>
+			<p class="topik-label">{tr('insights.topik')}</p>
+			<ul class="topik">{kategoriInsights.map((k) => <li>{k[lang]}</li>)}</ul>
 			<DaftarTulisan lang={lang} tulisan={terbaru} />
 		</div>
 	</section>
 
+	<!-- 06. SPEAKING & COLLABORATION -->
+	<section class="bagian bagian-putih" id="speaking">
+		<div class="wadah">
+			<span class="eyebrow"><span class="no">06</span>{tr('speaking.eyebrow')}</span>
+			<h2 class="judul-bagian">{tr('speaking.judul')}</h2>
+			<div class="grid-kartu">
+				{
+					kolaborasi.map((k) => (
+						<article class="kartu kartu-garis">
+							<h3>{k.judul[lang]}</h3>
+							<p>{k.teks[lang]}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- 07. CONTACT -->
 	<Kontak lang={lang} />
 </Layout>
 
 <style>
+	/* HERO */
 	.hero {
 		position: relative;
 		overflow: hidden;
 		color: #fff;
-		padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(5rem, 10vw, 7rem);
+		min-height: calc(100svh - 4.25rem);
+		display: flex;
+		align-items: center;
+		padding-block: clamp(3rem, 7vw, 5rem);
 		background:
-			radial-gradient(circle at 85% 15%, rgb(245 183 0 / 0.35), transparent 35%),
-			radial-gradient(circle at 10% 90%, rgb(62 166 255 / 0.45), transparent 45%),
-			linear-gradient(135deg, var(--navy) 0%, var(--biru-tua) 50%, var(--biru) 100%);
+			radial-gradient(circle at 20% 50%, rgb(0 255 156 / 0.18), transparent 40%),
+			radial-gradient(circle at 90% 10%, rgb(0 212 255 / 0.25), transparent 40%),
+			linear-gradient(160deg, var(--navy-dalam) 0%, var(--navy) 45%, var(--navy-2) 100%);
 	}
 	.hero::before {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
-		background-size: 22px 22px;
-		mask-image: linear-gradient(to bottom, #000, transparent 85%);
+		background-image:
+			linear-gradient(rgb(0 255 156 / 0.06) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(0 255 156 / 0.06) 1px, transparent 1px);
+		background-size: 56px 56px;
+		mask-image: linear-gradient(to bottom, #000 30%, transparent);
 		pointer-events: none;
+	}
+	.grafik {
+		position: absolute;
+		inset: auto 0 0 0;
+		width: 100%;
+		height: 45%;
+		opacity: 0.7;
+		pointer-events: none;
+	}
+	.garis {
+		stroke-dasharray: 2000;
+		stroke-dashoffset: 2000;
+		animation: gambar 2.5s ease-out 0.3s forwards;
+		filter: drop-shadow(0 0 6px #00ff9c);
+	}
+	@keyframes gambar {
+		to {
+			stroke-dashoffset: 0;
+		}
 	}
 	.hero-grid {
 		position: relative;
 		display: grid;
-		grid-template-columns: 1.2fr 0.8fr;
-		gap: 3rem;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(2.5rem, 6vw, 5rem);
 		align-items: center;
+	}
+	.hero-foto {
+		display: grid;
+		justify-items: center;
+		align-items: center;
+		animation: naik 0.8s ease-out both;
 	}
 	.hero-teks > * {
 		animation: naik 0.7s ease-out both;
@@ -154,187 +277,208 @@ const terbaru = (await ambilTulisan(lang)).slice(0, 3);
 	.hero-teks > :nth-child(n + 5) {
 		animation-delay: 0.32s;
 	}
-	.halo {
-		margin: 0;
-		font-size: 1.1rem;
-		font-weight: 600;
-		color: var(--emas-muda);
+	.bidang {
+		display: flex;
+		flex-wrap: wrap;
+		row-gap: 0.25rem;
+		margin: 0 0 1rem;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--biru-muda);
+	}
+	.pemisah {
+		margin-inline: 0.6rem;
+		color: var(--emas);
 	}
 	h1 {
-		margin: 0.2rem 0 0.5rem;
-		font-size: clamp(2.8rem, 8vw, 5rem);
+		margin: 0;
+		font-size: clamp(2.5rem, 6.5vw, 4.4rem);
 		font-weight: 900;
 		line-height: 1.05;
 	}
-	.nama {
-		background: linear-gradient(90deg, #ffffff 0%, var(--emas-muda) 55%, var(--emas) 100%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-	}
-	.peran {
-		display: inline-block;
-		margin: 0 0 1.25rem;
-		padding: 0.3rem 0.9rem;
-		border-radius: 999px;
-		background: rgb(255 255 255 / 0.12);
-		border: 1px solid rgb(255 255 255 / 0.2);
+	.gelar {
+		margin: 0.6rem 0 1.5rem;
+		font-size: clamp(1.05rem, 2.4vw, 1.35rem);
 		font-weight: 600;
-		font-size: 0.92rem;
+		color: var(--biru-muda);
 	}
 	.tagline {
-		margin: 0 0 0.75rem;
-		font-size: clamp(1.25rem, 3vw, 1.6rem);
-		font-weight: 700;
+		margin: 0 0 1rem;
+		padding-left: 1rem;
+		border-left: 3px solid var(--emas);
+		font-size: clamp(1.3rem, 3vw, 1.75rem);
+		font-weight: 800;
+		line-height: 1.3;
 	}
-	.bio {
-		margin: 0 0 2rem;
-		max-width: 34rem;
-		color: rgb(255 255 255 / 0.82);
-		font-size: 1.05rem;
+	.intro {
+		margin: 0 0 2.25rem;
+		max-width: 36rem;
+		font-size: 1.06rem;
+		color: rgb(255 255 255 / 0.75);
 	}
 	.cta {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.85rem;
-		margin-bottom: 1.5rem;
-	}
-	.sosial {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
-		font-size: 0.92rem;
-	}
-	.sosial a {
-		color: rgb(255 255 255 / 0.85);
-		text-decoration: none;
-		border-bottom: 1px dashed rgb(245 183 0 / 0.6);
-	}
-	.sosial a:hover {
-		color: var(--emas-muda);
-	}
-	.hero-gambar {
-		display: grid;
-		place-items: center;
-	}
-	.hero-gambar :global(.ilustrasi) {
-		width: 100%;
-		max-width: 400px;
-		filter: drop-shadow(0 25px 40px rgb(0 0 0 / 0.35));
-		animation:
-			naik 0.8s ease-out both,
-			melayang 6s ease-in-out 0.8s infinite;
-	}
-	@keyframes melayang {
-		50% {
-			transform: translateY(-10px);
-		}
-	}
-	.gelombang {
-		position: absolute;
-		left: 0;
-		bottom: -1px;
-		width: 100%;
-		height: clamp(40px, 6vw, 80px);
 	}
 
-	.nilai {
+	/* ABOUT */
+	.tentang {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
 	}
-	.kartu-nilai {
-		padding: 1.75rem;
+	.paragraf {
+		margin: 0 0 1rem;
+		font-size: 1.08rem;
+		color: var(--muted);
+	}
+	.paragraf:first-of-type {
+		color: var(--text);
+		font-size: 1.18rem;
+	}
+	.peran {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.peran li {
+		display: flex;
+		gap: 1.1rem;
+		padding: 1.4rem 1.5rem;
 		border-radius: var(--radius);
-		background: var(--surface);
+		background: var(--bg);
 		border: 1px solid var(--line);
-		box-shadow: var(--bayang);
+		border-left: 3px solid var(--biru);
 	}
-	.nomor {
-		display: inline-grid;
-		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		border-radius: 0.8rem;
-		background: linear-gradient(135deg, var(--emas-muda), var(--emas));
-		color: var(--navy);
-		font-weight: 900;
-		margin-bottom: 1rem;
+	.peran-no {
+		font-size: 0.85rem;
+		font-weight: 800;
+		color: var(--emas);
+		padding-top: 0.2rem;
 	}
-	.kartu-nilai h3 {
-		margin: 0 0 0.4rem;
-		font-size: 1.2rem;
-		color: var(--biru-tua);
+	.peran h3 {
+		margin: 0 0 0.25rem;
+		font-size: 1.15rem;
+		color: var(--judul);
 	}
-	.kartu-nilai p {
+	.peran p {
 		margin: 0;
 		color: var(--muted);
 	}
 
+	/* EXPERTISE */
+	.ikon {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.8rem;
+		background: linear-gradient(135deg, var(--navy-2), var(--navy));
+		color: var(--biru-muda);
+		margin-bottom: 1.25rem;
+	}
+	.ikon svg {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+	.kartu-no {
+		position: absolute;
+		top: 1.5rem;
+		right: 1.5rem;
+		font-weight: 800;
+		font-size: 0.85rem;
+		color: var(--line);
+	}
+	.keahlian h3,
+	.kartu-garis h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.15rem;
+		color: var(--judul);
+	}
+	.keahlian p,
+	.kartu-garis p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.97rem;
+	}
+	.kartu-garis {
+		border-top: 3px solid var(--biru-muda);
+	}
+
+	/* PROJECTS */
 	.proyek {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-		gap: 1.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: 1px;
+		background: rgb(0 255 156 / 0.18);
+		border: 1px solid rgb(0 255 156 / 0.18);
+		border-radius: var(--radius);
+		overflow: hidden;
 	}
 	.kartu-proyek {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		padding: 1.75rem 1.5rem 1.5rem;
-		border-radius: var(--radius);
-		background: var(--surface);
-		border: 1px solid var(--line);
-		overflow: hidden;
-		transition:
-			transform 0.2s,
-			box-shadow 0.2s;
-	}
-	.kartu-proyek::before {
-		content: '';
-		position: absolute;
-		inset: 0 0 auto;
-		height: 5px;
-		background: linear-gradient(90deg, var(--biru), var(--biru-terang), var(--emas));
+		padding: 1.75rem;
+		background: var(--navy);
+		transition: background 0.25s;
 	}
 	.kartu-proyek:hover {
-		transform: translateY(-4px);
-		box-shadow: var(--bayang);
-	}
-	.kartu-proyek h3 {
-		margin: 0 0 0.5rem;
-		font-size: 1.2rem;
-		color: var(--biru-tua);
-	}
-	.kartu-proyek p {
-		margin: 0 0 1rem;
-		color: var(--muted);
-		flex: 1;
+		background: var(--navy-2);
 	}
 	.tag {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 1.1rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-	.tag li {
-		font-size: 0.75rem;
+		display: inline-block;
+		font-size: 0.72rem;
 		font-weight: 700;
-		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
-		background: #fff6d6;
-		color: #8a6400;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--emas);
+		margin-bottom: 0.75rem;
+	}
+	.kartu-proyek h3 {
+		margin: 0 0 0.4rem;
+		font-size: 1.2rem;
+	}
+	.kartu-proyek p {
+		margin: 0;
+		color: rgb(255 255 255 / 0.7);
 	}
 	.kartu-proyek a {
+		display: inline-block;
+		margin-top: 1rem;
+		color: var(--biru-muda);
 		font-weight: 700;
 		text-decoration: none;
 	}
-	.segera {
-		font-weight: 700;
+
+	/* TARGET MARKET */
+	.klien {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: 0 2rem;
+	}
+	.klien li {
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--line);
+	}
+	.klien h3 {
+		margin: 0 0 0.2rem;
+		font-size: 1.08rem;
+		color: var(--judul);
+	}
+	.klien p {
+		margin: 0;
 		color: var(--muted);
+		font-size: 0.95rem;
 	}
 
+	/* INSIGHTS */
 	.judul-baris {
 		display: flex;
 		flex-wrap: wrap;
@@ -345,27 +489,142 @@ const terbaru = (await ambilTulisan(lang)).slice(0, 3);
 	.judul-baris a {
 		font-weight: 700;
 		text-decoration: none;
+		margin-bottom: 2.5rem;
+	}
+	.judul-baris .judul-bagian {
 		margin-bottom: 2rem;
 	}
+	.topik-label {
+		margin: 0 0 0.75rem;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.topik {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	.topik li {
+		padding: 0.5rem 1rem;
+		border-radius: 999px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		font-weight: 600;
+		font-size: 0.9rem;
+		color: var(--judul);
+	}
 
-	@media (max-width: 860px) {
+	@media (max-width: 900px) {
+		.hero {
+			min-height: auto;
+		}
 		.hero-grid {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			text-align: center;
-			gap: 2rem;
 		}
-		.hero-gambar {
-			order: -1;
+		.hero-foto :global(.foto) {
+			max-width: 280px;
 		}
-		.hero-gambar :global(.ilustrasi) {
-			max-width: 240px;
+		.tagline {
+			border-left: 0;
+			padding-left: 0;
 		}
-		.bio {
+		.intro {
 			margin-inline: auto;
 		}
-		.cta,
-		.sosial {
+		.cta {
 			justify-content: center;
+		}
+		.bidang {
+			justify-content: center;
+		}
+		.tentang {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
+
+<style>
+	.prompt {
+		margin: 0 0 0.6rem;
+		font-family: var(--mono);
+		font-size: 0.95rem;
+		color: var(--muted);
+	}
+	.prompt span {
+		color: var(--biru-muda);
+	}
+	.hero h1 {
+		text-shadow: 0 0 24px rgb(0 255 156 / 0.25);
+	}
+	.manifesto {
+		position: relative;
+		padding-block: clamp(3rem, 7vw, 4.5rem);
+		background: var(--navy-dalam);
+		border-block: 1px solid rgb(0 255 156 / 0.18);
+		overflow: hidden;
+	}
+	.manifesto::before {
+		content: '01001000 01101111 01100100 01101100 00100000 01111001 01101111 01110101 01110010 00100000 01101011 01100101 01111001 01110011';
+		position: absolute;
+		inset: 0;
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		line-height: 1.9;
+		color: rgb(0 255 156 / 0.05);
+		word-break: break-all;
+		padding: 0.5rem;
+		pointer-events: none;
+	}
+	.manifesto .wadah {
+		position: relative;
+	}
+	.manifesto-label {
+		margin: 0 0 1rem;
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--emas);
+	}
+	blockquote {
+		margin: 0;
+		padding-left: 1.25rem;
+		border-left: 3px solid var(--biru-muda);
+	}
+	blockquote p {
+		margin: 0;
+		font-family: var(--mono);
+		font-size: clamp(1.25rem, 3.4vw, 2rem);
+		font-weight: 700;
+		line-height: 1.35;
+		color: var(--judul);
+	}
+	blockquote .terjemahan {
+		margin-top: 0.5rem;
+		font-family: inherit;
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--muted);
+	}
+	blockquote footer {
+		margin-top: 1rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+	blockquote cite {
+		color: var(--biru-muda);
+		font-style: normal;
+	}
+	@media (max-width: 900px) {
+		.prompt {
+			text-align: center;
 		}
 	}
 </style>

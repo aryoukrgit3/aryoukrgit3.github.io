@@ -1,118 +1,149 @@
-export type Lang = 'id' | 'en';
+// Bahasa utama: English (/). Bahasa alternatif: Indonesia (/id/).
+export type Lang = 'en' | 'id';
 
-const id = {
-	'nav.home': 'Beranda',
-	'nav.about': 'Tentang',
-	'nav.blog': 'Blog',
-	'nav.contact': 'Kontak',
-	'nav.menu': 'Buka menu',
-	'nav.switch': 'Switch to English',
-
-	'hero.halo': 'Halo, saya',
-	'hero.ctaProyek': 'Lihat Proyek',
-	'hero.ctaKontak': 'Hubungi Saya',
-	'hero.gambar': 'Ilustrasi pria bersahaja yang tersenyum',
-
-	'nilai.eyebrow': 'Prinsip',
-	'nilai.judul': 'Sederhana, tapi sungguh-sungguh',
-
-	'keahlian.eyebrow': 'Keahlian',
-	'keahlian.judul': 'Alat yang saya gunakan',
-
-	'proyek.eyebrow': 'Proyek',
-	'proyek.judul': 'Hal yang sedang saya bangun',
-	'proyek.lihat': 'Lihat proyek →',
-	'proyek.segera': 'Segera hadir',
-
-	'blog.eyebrow': 'Blog',
-	'blog.judul': 'Tulisan terbaru',
-	'blog.semua': 'Lihat semua tulisan →',
-	'blog.kosong': 'Belum ada tulisan.',
-	'blog.sub': 'Catatan belajar, cerita proyek, dan hal-hal yang menurut saya menarik.',
-	'blog.kembali': '← Semua tulisan',
-	'blog.baca': 'Baca →',
-
-	'tentang.eyebrow': 'Tentang',
-	'tentang.judul': 'Tentang Saya',
-	'tentang.minat': 'Minat',
-	'tentang.perjalanan': 'Perjalanan',
-	'tentang.belajar': 'Sedang Dipelajari',
-	'tentang.keahlian': 'Keahlian',
-
-	'kontak.eyebrow': 'Hubungi Kami',
-	'kontak.judul': 'Mari terhubung',
-	'kontak.teks':
-		'Punya pertanyaan, ide kolaborasi, atau sekadar ingin menyapa? Kirimkan email, saya akan membalas secepatnya.',
-	'kontak.kirim': 'Kirim Email',
-	'kontak.salin': 'Salin Alamat',
-	'kontak.tersalin': 'Tersalin!',
-
-	'footer.dibuat': 'Dibuat dengan Astro',
-};
-
-const en: typeof id = {
-	'nav.home': 'Home',
+const en = {
 	'nav.about': 'About',
-	'nav.blog': 'Blog',
-	'nav.contact': 'Contact Us',
+	'nav.expertise': 'Expertise',
+	'nav.projects': 'Projects',
+	'nav.insights': 'Insights',
+	'nav.speaking': 'Speaking',
+	'nav.contact': 'Contact',
 	'nav.menu': 'Open menu',
 	'nav.switch': 'Ganti ke Bahasa Indonesia',
 
-	'hero.halo': "Hi, I'm",
-	'hero.ctaProyek': 'View Projects',
-	'hero.ctaKontak': 'Contact Me',
-	'hero.gambar': 'Illustration of a humble, smiling man',
+	'hero.ctaUtama': 'Connect on Telegram',
+	'hero.ctaKedua': 'Explore Expertise',
+	'hero.foto': 'Profile photo of Aryo Utomo',
 
-	'nilai.eyebrow': 'Principles',
-	'nilai.judul': 'Simple, yet wholehearted',
+	'manifesto.label': 'cypherpunk manifesto',
+	'manifesto.terjemahan': '',
 
-	'keahlian.eyebrow': 'Skills',
-	'keahlian.judul': 'Tools I work with',
+	'about.eyebrow': 'About Me',
+	'about.judul': 'Money, technology, and business, connected.',
 
-	'proyek.eyebrow': 'Projects',
-	'proyek.judul': "Things I've been building",
-	'proyek.lihat': 'View project →',
-	'proyek.segera': 'Coming soon',
+	'expertise.eyebrow': 'Expertise',
+	'expertise.judul': 'Four focused areas',
 
-	'blog.eyebrow': 'Blog',
-	'blog.judul': 'Latest writing',
-	'blog.semua': 'See all posts →',
-	'blog.kosong': 'No posts yet.',
-	'blog.sub': 'Learning notes, project stories, and things I find interesting.',
-	'blog.kembali': '← All posts',
-	'blog.baca': 'Read →',
+	'projects.eyebrow': 'Projects & Portfolio',
+	'projects.judul': 'Experience, proven through work',
+	'projects.kunjungi': 'Visit →',
 
-	'tentang.eyebrow': 'About',
-	'tentang.judul': 'About Me',
-	'tentang.minat': 'Interests',
-	'tentang.perjalanan': 'Journey',
-	'tentang.belajar': 'Currently Learning',
-	'tentang.keahlian': 'Skills',
+	'klien.eyebrow': 'Who I Work With',
+	'klien.judul': 'Built for decision makers',
 
-	'kontak.eyebrow': 'Contact Us',
-	'kontak.judul': "Let's connect",
+	'insights.eyebrow': 'Insights',
+	'insights.judul': 'Thought leadership',
+	'insights.sub': 'Articles, thoughts, research, and education on money, Bitcoin, and technology.',
+	'insights.topik': 'Topics',
+	'insights.kosong': 'Articles are coming soon.',
+	'insights.semua': 'See all insights →',
+	'insights.kembali': '← All insights',
+	'insights.baca': 'Read →',
+
+	'speaking.eyebrow': 'Speaking & Collaboration',
+	'speaking.judul': "Let's work together",
+
+	'kontak.eyebrow': 'Contact',
+	'kontak.judul': "Let's Build Something Meaningful.",
 	'kontak.teks':
-		"Have a question, a collaboration idea, or just want to say hi? Send an email and I'll get back to you as soon as I can.",
-	'kontak.kirim': 'Send Email',
-	'kontak.salin': 'Copy Address',
+		'Open to meaningful conversations, strategic partnerships, advisory opportunities, and knowledge exchange.',
+	'kontak.telegram': 'Connect on Telegram',
+	'kontak.lainnya': 'Or reach me via',
+	'kontak.salin': 'Copy email',
 	'kontak.tersalin': 'Copied!',
+	'form.judul': 'Send a message',
+	'form.nama': 'Name',
+	'form.email': 'Email',
+	'form.pesan': 'Message',
+	'form.phNama': 'Your name',
+	'form.phEmail': 'you@example.com',
+	'form.phPesan': 'Tell me about your idea, question, or collaboration…',
+	'form.kirim': 'Send message',
+	'form.mengirim': 'Sending…',
+	'form.sukses': 'Message received. Thank you, I will get back to you soon.',
+	'form.gagal': 'Sorry, the message could not be sent. Please try again or reach me on Telegram.',
+	'form.privasi': 'Your message is stored privately and only used to reply to you.',
 
 	'footer.dibuat': 'Built with Astro',
 };
 
-const ui = { id, en };
+const id: typeof en = {
+	'nav.about': 'Tentang',
+	'nav.expertise': 'Keahlian',
+	'nav.projects': 'Proyek',
+	'nav.insights': 'Insights',
+	'nav.speaking': 'Pembicara',
+	'nav.contact': 'Kontak',
+	'nav.menu': 'Buka menu',
+	'nav.switch': 'Switch to English',
+
+	'hero.ctaUtama': 'Hubungi via Telegram',
+	'hero.ctaKedua': 'Lihat Keahlian',
+	'hero.foto': 'Foto profil Aryo Utomo',
+
+	'manifesto.label': 'manifesto cypherpunk',
+	'manifesto.terjemahan': 'Privasi diperlukan bagi masyarakat terbuka di era elektronik.',
+
+	'about.eyebrow': 'Tentang Saya',
+	'about.judul': 'Uang, teknologi, dan bisnis, saling terhubung.',
+
+	'expertise.eyebrow': 'Keahlian',
+	'expertise.judul': 'Empat bidang fokus',
+
+	'projects.eyebrow': 'Proyek & Portofolio',
+	'projects.judul': 'Pengalaman yang dibuktikan lewat karya',
+	'projects.kunjungi': 'Kunjungi →',
+
+	'klien.eyebrow': 'Dengan Siapa Saya Bekerja',
+	'klien.judul': 'Untuk para pengambil keputusan',
+
+	'insights.eyebrow': 'Insights',
+	'insights.judul': 'Pemikiran & edukasi',
+	'insights.sub': 'Artikel, pemikiran, riset, dan edukasi seputar uang, Bitcoin, dan teknologi.',
+	'insights.topik': 'Topik',
+	'insights.kosong': 'Artikel segera hadir.',
+	'insights.semua': 'Lihat semua insights →',
+	'insights.kembali': '← Semua insights',
+	'insights.baca': 'Baca →',
+
+	'speaking.eyebrow': 'Pembicara & Kolaborasi',
+	'speaking.judul': 'Mari bekerja sama',
+
+	'kontak.eyebrow': 'Kontak',
+	'kontak.judul': 'Mari Membangun Sesuatu yang Bermakna.',
+	'kontak.teks':
+		'Terbuka untuk percakapan bermakna, kemitraan strategis, peluang advisori, dan pertukaran pengetahuan.',
+	'kontak.telegram': 'Hubungi via Telegram',
+	'kontak.lainnya': 'Atau hubungi melalui',
+	'kontak.salin': 'Salin email',
+	'kontak.tersalin': 'Tersalin!',
+	'form.judul': 'Kirim pesan',
+	'form.nama': 'Nama',
+	'form.email': 'Email',
+	'form.pesan': 'Pesan',
+	'form.phNama': 'Nama kamu',
+	'form.phEmail': 'kamu@contoh.com',
+	'form.phPesan': 'Ceritakan ide, pertanyaan, atau rencana kolaborasimu…',
+	'form.kirim': 'Kirim pesan',
+	'form.mengirim': 'Mengirim…',
+	'form.sukses': 'Pesan diterima. Terima kasih, saya akan segera membalas.',
+	'form.gagal': 'Maaf, pesan gagal terkirim. Silakan coba lagi atau hubungi saya via Telegram.',
+	'form.privasi': 'Pesanmu disimpan secara privat dan hanya dipakai untuk membalas.',
+
+	'footer.dibuat': 'Dibuat dengan Astro',
+};
+
+const ui = { en, id };
 
 export function t(lang: Lang) {
-	return (kunci: keyof typeof id) => ui[lang][kunci];
+	return (kunci: keyof typeof en) => ui[lang][kunci];
 }
 
-export const lain = (lang: Lang): Lang => (lang === 'id' ? 'en' : 'id');
+export const lain = (lang: Lang): Lang => (lang === 'en' ? 'id' : 'en');
 
 export const rute = {
-	home: { id: '/', en: '/en/' },
-	about: { id: '/tentang/', en: '/en/about/' },
-	blog: { id: '/blog/', en: '/en/blog/' },
+	home: { en: '/', id: '/id/' },
+	insights: { en: '/insights/', id: '/id/insights/' },
 } as const;
 
-export const ruteTulisan = (lang: Lang, slug: string) =>
-	lang === 'id' ? `/blog/${slug}/` : `/en/blog/${slug}/`;
+export const ruteTulisan = (lang: Lang, slug: string) => `${rute.insights[lang]}${slug}/`;

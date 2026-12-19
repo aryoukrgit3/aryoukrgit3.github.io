@@ -2,6 +2,7 @@
 judul: Membangun Website Pribadi dengan Astro dan GitHub Pages
 deskripsi: Catatan langkah demi langkah membuat situs ini, dari folder kosong sampai online di github.io.
 tanggal: 2026-12-18
+draft: true
 tag: [astro, github, web]
 ---
 

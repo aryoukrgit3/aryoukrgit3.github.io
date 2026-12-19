@@ -1,6 +1,6 @@
 ---
 import Nav from '../components/Nav.astro';
-import { profil, tautan } from '../data/profil';
+import { profil } from '../data/profil';
 import { lain, rute, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 	/** URL halaman ini dalam bahasa lain (untuk tombol switch). */
 	alt: string;
 }
-const { lang, title, description = profil.tagline[lang], alt } = Astro.props;
+const { lang, title, description = profil.intro[lang], alt } = Astro.props;
 const tr = t(lang);
 const kanonik = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -21,14 +21,16 @@ const kanonik = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#0b3a9e" />
+		<meta name="theme-color" content="#040606" />
 		<link rel="canonical" href={kanonik} />
 		<link rel="alternate" hreflang={lang} href={kanonik} />
 		<link rel="alternate" hreflang={lain(lang)} href={new URL(alt, Astro.site)} />
+		<link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? kanonik : alt, Astro.site)} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={kanonik} />
+		<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
@@ -42,34 +44,43 @@ const kanonik = new URL(Astro.url.pathname, Astro.site);
 		<footer class="kaki">
 			<div class="wadah kaki-isi">
 				<div>
-					<a href={rute.home[lang]} class="kaki-logo">{profil.nama}<span>.</span></a>
-					<p>{profil.tagline[lang]}</p>
+					<a href={rute.home[lang]} class="kaki-logo">{profil.nama}<span>_</span></a>
+					<p class="kaki-gelar">{profil.gelar[lang]}</p>
+					<p class="kaki-tagline">{profil.tagline[lang]}</p>
 				</div>
 				<div class="kaki-tautan">
+					<a href={profil.telegram.url} target="_blank" rel="noopener">Telegram {profil.telegram.handle}</a>
+					<a href={profil.linkedin.url} target="_blank" rel="noopener">LinkedIn</a>
 					<a href={`mailto:${profil.email}`}>{profil.email}</a>
-					{tautan.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+					<a href={profil.github} target="_blank" rel="noopener">GitHub</a>
 				</div>
 			</div>
-			<p class="wadah hak">© {new Date().getFullYear()} {profil.nama} · {tr('footer.dibuat')}</p>
+			<p class="wadah hak">© {new Date().getFullYear()} {profil.namaLengkap} · {tr('footer.dibuat')}</p>
 		</footer>
 	</body>
 </html>
 
 <style is:global>
 	:root {
-		--biru: #1677ff;
-		--biru-terang: #3ea6ff;
-		--biru-tua: #0b3a9e;
-		--navy: #071a44;
-		--emas: #f5b700;
-		--emas-muda: #ffd95a;
-		--bg: #f5f8ff;
-		--surface: #ffffff;
-		--text: #0f1b33;
-		--muted: #5a6785;
-		--line: #dfe6f3;
-		--radius: 1rem;
-		--bayang: 0 10px 30px -12px rgb(11 58 158 / 0.25);
+		/* Cypherpunk Manifesto: hitam terminal · hijau neon · cyan · oranye Bitcoin */
+		--navy-dalam: #020303;
+		--navy: #05080a;
+		--navy-2: #0a1013;
+		--navy-3: #10191d;
+		--biru: #00d4ff; /* cyan: tautan & aksen kedua */
+		--biru-muda: #00ff9c; /* hijau neon: warna utama */
+		--biru-pucat: rgb(0 255 156 / 0.08);
+		--emas: #f7931a; /* oranye Bitcoin */
+		--magenta: #ff2bd6;
+		--bg: #040606;
+		--surface: #0a0f11;
+		--text: #c8d6cf;
+		--judul: #effff7;
+		--muted: #7f948b;
+		--line: #17252a;
+		--radius: 0.5rem;
+		--bayang: 0 0 0 1px rgb(0 255 156 / 0.25), 0 18px 40px -18px rgb(0 255 156 / 0.25);
+		--mono: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
 	}
 	* {
 		box-sizing: border-box;
@@ -80,7 +91,7 @@ const kanonik = new URL(Astro.url.pathname, Astro.site);
 		color: var(--text);
 		line-height: 1.65;
 		scroll-behavior: smooth;
-		scroll-padding-top: 5rem;
+		scroll-padding-top: 4.5rem;
 	}
 	body {
 		margin: 0;
@@ -103,11 +114,85 @@ const kanonik = new URL(Astro.url.pathname, Astro.site);
 	h3 {
 		line-height: 1.2;
 		letter-spacing: -0.02em;
+		color: var(--judul);
 	}
+	h1,
+	h2,
+	.eyebrow,
+	.tombol,
+	.logo,
+	.kaki-logo,
+	.menu a,
+	.saklar {
+		font-family: var(--mono);
+	}
+	h1,
+	h2 {
+		letter-spacing: -0.04em;
+	}
+	::selection {
+		background: var(--biru-muda);
+		color: #000;
+	}
+	/* garis pindai (scanline) tipis ala monitor CRT */
+	body::after {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		pointer-events: none;
+		background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px);
+	}
+	/* kursor berkedip */
+	.kursor::after {
+		content: '_';
+		margin-left: 0.15em;
+		color: var(--biru-muda);
+		animation: kedip 1s steps(1) infinite;
+	}
+	@keyframes kedip {
+		50% {
+			opacity: 0;
+		}
+	}
+	/* efek glitch pada judul utama */
+	.glitch {
+		position: relative;
+	}
+	.glitch::before,
+	.glitch::after {
+		content: attr(data-teks);
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		opacity: 0;
+	}
+	.glitch::before {
+		color: var(--magenta);
+		animation: glitch-a 6s infinite steps(1);
+	}
+	.glitch::after {
+		color: var(--biru);
+		animation: glitch-b 6s infinite steps(1);
+	}
+	@keyframes glitch-a {
+		0%, 91%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+		92% { opacity: 0.85; transform: translate(-3px, -1px); clip-path: inset(10% 0 55% 0); }
+		94% { opacity: 0.85; transform: translate(3px, 1px); clip-path: inset(60% 0 8% 0); }
+		96% { opacity: 0.85; transform: translate(-2px, 0); clip-path: inset(35% 0 35% 0); }
+	}
+	@keyframes glitch-b {
+		0%, 91%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+		93% { opacity: 0.85; transform: translate(3px, 1px); clip-path: inset(50% 0 20% 0); }
+		95% { opacity: 0.85; transform: translate(-3px, -1px); clip-path: inset(5% 0 70% 0); }
+	}
+</style>
+
+<style is:global>
 
 	.wadah {
 		width: 100%;
-		max-width: 72rem;
+		max-width: 74rem;
 		margin-inline: auto;
 		padding-inline: 1.25rem;
 	}
@@ -115,129 +200,159 @@ const kanonik = new URL(Astro.url.pathname, Astro.site);
 		max-width: 46rem;
 	}
 	.bagian {
-		padding-block: clamp(3.5rem, 8vw, 5.5rem);
+		padding-block: clamp(4rem, 9vw, 6.5rem);
 	}
 	.bagian-putih {
 		background: var(--surface);
 	}
+	.bagian-gelap {
+		background:
+			radial-gradient(circle at 100% 0%, rgb(0 255 156 / 0.12), transparent 40%),
+			linear-gradient(180deg, var(--navy), var(--navy-2));
+		color: #fff;
+	}
 
 	.eyebrow {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
 		font-size: 0.78rem;
 		font-weight: 700;
-		letter-spacing: 0.14em;
+		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		color: var(--biru);
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.75rem;
 	}
-	.eyebrow::before {
+	.eyebrow .no {
+		color: var(--emas);
+		font-variant-numeric: tabular-nums;
+	}
+	.eyebrow::after {
 		content: '';
-		display: inline-block;
-		width: 1.5rem;
-		height: 3px;
-		margin-right: 0.5rem;
-		vertical-align: middle;
-		border-radius: 2px;
-		background: var(--emas);
+		width: 2.5rem;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.5;
+	}
+	.bagian-gelap .eyebrow {
+		color: var(--biru-muda);
 	}
 	.judul-bagian {
-		font-size: clamp(1.7rem, 4vw, 2.4rem);
-		margin: 0 0 2rem;
+		font-size: clamp(1.8rem, 4.2vw, 2.7rem);
+		font-weight: 800;
+		margin: 0 0 2.5rem;
+		max-width: 40rem;
 	}
 
 	.tombol {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.5rem;
-		padding: 0.8rem 1.5rem;
-		border-radius: 999px;
+		gap: 0.55rem;
+		padding: 0.85rem 1.6rem;
+		border-radius: 0.6rem;
 		font-weight: 700;
-		font-size: 0.98rem;
+		font-size: 0.97rem;
 		text-decoration: none;
-		border: 2px solid transparent;
+		border: 1px solid transparent;
 		cursor: pointer;
 		font-family: inherit;
 		transition:
 			transform 0.2s,
 			box-shadow 0.2s,
-			background 0.2s;
+			background 0.2s,
+			border-color 0.2s;
 	}
 	.tombol:hover {
 		transform: translateY(-2px);
 	}
-	.tombol-emas {
-		background: linear-gradient(135deg, var(--emas-muda), var(--emas));
-		color: var(--navy);
-		box-shadow: 0 8px 24px -8px rgb(245 183 0 / 0.7);
+	.tombol svg {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+	.tombol-utama {
+		background: linear-gradient(135deg, var(--biru-muda), var(--biru));
+		color: #001a10;
+		box-shadow: 0 10px 28px -10px rgb(0 212 255 / 0.8);
+	}
+	.tombol-utama:hover {
+		box-shadow: 0 14px 34px -10px rgb(0 255 156 / 0.9);
 	}
 	.tombol-garis {
-		border-color: rgb(255 255 255 / 0.6);
+		border-color: rgb(255 255 255 / 0.35);
 		color: #fff;
-		background: transparent;
+		background: rgb(255 255 255 / 0.04);
 	}
 	.tombol-garis:hover {
-		background: rgb(255 255 255 / 0.1);
-	}
-	.tombol-biru {
-		background: var(--biru);
-		color: #fff;
+		border-color: var(--biru-muda);
+		background: rgb(0 255 156 / 0.1);
 	}
 
-	.chips {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-	}
-	.chips li {
-		padding: 0.45rem 1rem;
-		border-radius: 999px;
+	.kartu {
+		position: relative;
+		padding: 1.75rem;
+		border-radius: var(--radius);
 		background: var(--surface);
 		border: 1px solid var(--line);
-		font-weight: 600;
-		font-size: 0.92rem;
-		color: var(--biru-tua);
+		transition:
+			transform 0.25s,
+			box-shadow 0.25s,
+			border-color 0.25s;
+	}
+	.kartu:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--bayang);
+		border-color: rgb(0 255 156 / 0.45);
+	}
+	.grid-kartu {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+		gap: 1.25rem;
 	}
 
 	.kaki {
-		background: var(--navy);
-		color: rgb(255 255 255 / 0.75);
-		padding-top: 3rem;
+		background: var(--navy-dalam);
+		color: rgb(255 255 255 / 0.7);
+		padding-top: 3.5rem;
 	}
 	.kaki-isi {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 1.5rem;
-		padding-bottom: 2rem;
-		border-bottom: 1px solid rgb(255 255 255 / 0.1);
-	}
-	.kaki-isi p {
-		margin: 0.4rem 0 0;
+		gap: 2rem;
+		padding-bottom: 2.5rem;
+		border-bottom: 1px solid rgb(255 255 255 / 0.08);
 	}
 	.kaki-logo {
-		font-size: 1.4rem;
+		font-size: 1.45rem;
 		font-weight: 800;
 		color: #fff;
 		text-decoration: none;
 	}
 	.kaki-logo span {
-		color: var(--emas);
+		color: var(--biru-muda);
+	}
+	.kaki-gelar {
+		margin: 0.35rem 0 0;
+		color: var(--biru-muda);
+		font-weight: 600;
+		font-size: 0.92rem;
+	}
+	.kaki-tagline {
+		margin: 0.25rem 0 0;
+		font-size: 0.92rem;
 	}
 	.kaki-tautan {
 		display: flex;
 		flex-direction: column;
-		gap: 0.4rem;
+		gap: 0.45rem;
 	}
 	.kaki-tautan a {
-		color: var(--emas-muda);
+		color: rgb(255 255 255 / 0.85);
 		text-decoration: none;
 	}
 	.kaki-tautan a:hover {
-		text-decoration: underline;
+		color: var(--biru-muda);
 	}
 	.hak {
 		font-size: 0.85rem;

@@ -3,16 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import { profil } from '../data/profil';
 ---
 
-<Layout lang="id" title={`404 · ${profil.nama}`} alt="/en/">
+<Layout lang="en" title={`404 · ${profil.nama}`} alt="/id/">
 	<section class="kosong">
 		<div class="wadah">
 			<p class="kode">404</p>
-			<h1>Halaman tidak ditemukan</h1>
-			<p class="en">Page not found</p>
-			<p>Halaman yang kamu cari mungkin sudah dipindah atau tidak pernah ada.</p>
+			<h1>Page not found</h1>
+			<p class="id">Halaman tidak ditemukan</p>
+			<p>The page you're looking for may have moved or never existed.</p>
 			<div class="aksi">
-				<a class="tombol tombol-biru" href="/">← Beranda</a>
-				<a class="tombol tombol-emas" href="/en/">← Home (English)</a>
+				<a class="tombol tombol-utama" href="/">← Home</a>
+				<a class="tombol tombol-gelap" href="/id/">← Beranda (Indonesia)</a>
 			</div>
 		</div>
 	</section>
@@ -21,23 +21,23 @@ import { profil } from '../data/profil';
 <style>
 	.kosong {
 		text-align: center;
-		padding-block: 5rem;
+		padding-block: 6rem;
 	}
 	.kode {
 		margin: 0;
 		font-size: clamp(5rem, 18vw, 8rem);
 		font-weight: 900;
 		line-height: 1;
-		background: linear-gradient(135deg, var(--biru), var(--emas));
+		background: linear-gradient(135deg, var(--navy-2), var(--biru-muda));
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;
 	}
 	h1 {
 		margin: 0.5rem 0 0;
-		color: var(--biru-tua);
+		color: var(--judul);
 	}
-	.en {
+	.id {
 		margin: 0 0 1rem;
 		color: var(--muted);
 		font-style: italic;
@@ -48,5 +48,9 @@ import { profil } from '../data/profil';
 		gap: 0.75rem;
 		justify-content: center;
 		margin-top: 1.5rem;
+	}
+	.tombol-gelap {
+		background: var(--navy);
+		color: #fff;
 	}
 </style>

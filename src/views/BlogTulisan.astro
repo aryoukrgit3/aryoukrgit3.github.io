@@ -19,7 +19,7 @@ const { Content } = await render(tulisan);
 const slug = slugDari(tulisan.id);
 const lainLang = lain(lang);
 const terjemahan = (await getCollection('blog')).find((p) => p.id === `${lainLang}/${slug}` && !p.data.draft);
-const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.blog[lainLang];
+const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.insights[lainLang];
 ---
 
 <Layout lang={lang} title={`${tulisan.data.judul} · ${profil.nama}`} description={tulisan.data.deskripsi} alt={alt}>
@@ -32,7 +32,7 @@ const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.blog[lainLang];
 
 	<article class="bagian">
 		<div class="wadah wadah-sempit">
-			<a href={rute.blog[lang]} class="kembali">{tr('blog.kembali')}</a>
+			<a href={rute.insights[lang]} class="kembali">{tr('insights.kembali')}</a>
 			<div class="isi">
 				<Content />
 			</div>
@@ -54,8 +54,8 @@ const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.blog[lainLang];
 	.tag {
 		padding: 0.15rem 0.6rem;
 		border-radius: 999px;
-		background: rgb(245 183 0 / 0.2);
-		color: var(--emas-muda);
+		background: rgb(212 175 97 / 0.18);
+		color: var(--emas);
 		font-weight: 700;
 		font-size: 0.8rem;
 	}
@@ -70,7 +70,7 @@ const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.blog[lainLang];
 	}
 	.isi :global(h2) {
 		margin-top: 2.25rem;
-		color: var(--biru-tua);
+		color: var(--judul);
 	}
 	.isi :global(pre) {
 		padding: 1rem 1.1rem;
@@ -81,14 +81,14 @@ const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.blog[lainLang];
 	.isi :global(code:not(pre code)) {
 		padding: 0.1rem 0.4rem;
 		border-radius: 0.35rem;
-		background: #eaf2ff;
-		color: var(--biru-tua);
+		background: var(--biru-pucat);
+		color: var(--judul);
 		font-size: 0.88em;
 	}
 	.isi :global(li) {
 		margin-bottom: 0.5rem;
 	}
 	.isi :global(strong) {
-		color: var(--biru-tua);
+		color: var(--judul);
 	}
 </style>

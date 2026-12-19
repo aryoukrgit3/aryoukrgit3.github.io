@@ -1,115 +1,200 @@
 // ✏️ Ubah isi file ini untuk mengganti teks di websitemu.
-// Setiap teks punya dua versi: `id` (Indonesia) dan `en` (English).
+// Setiap teks punya dua versi: `en` (English, bahasa utama) dan `id` (Indonesia).
+// Sumber: dokumen "Struktur Personal Website — Aryo Utomo".
 
 export const profil = {
-	nama: 'Aryoukr3',
+	nama: 'Aryo Utomo',
+	namaLengkap: 'Aryo Utomo, S.E.',
 	email: 'Aryo2879@gmail.com',
+	telegram: { handle: '@Aryoutomo_hodl', url: 'https://t.me/Aryoutomo_hodl' },
+	linkedin: { handle: '/Aryo-Utomo-S-E', url: 'https://www.linkedin.com/in/Aryo-Utomo-S-E' },
 	github: 'https://github.com/aryoukrgit3',
-	peran: { id: 'Pelajar & Pengembang Web', en: 'Student & Web Developer' },
-	lokasi: { id: 'Indonesia', en: 'Indonesia' },
-	tagline: {
-		id: 'Membangun web yang sederhana, cepat, dan bermakna.',
-		en: 'Building simple, fast, and meaningful web experiences.',
+	// Foto profil: public/images/profil.jpg (persegi, sekitar 1:1).
+	// Selama file itu belum ada, website menampilkan ilustrasi.
+	foto: '/images/profil.jpg',
+	gelar: {
+		en: 'Bitcoin & Financial Technology Strategist',
+		id: 'Strategis Bitcoin & Teknologi Keuangan',
 	},
-	bio: {
-		id: 'Saya suka belajar hal baru, membuat proyek kecil yang berguna, dan berbagi apa yang saya pelajari. Website ini adalah rumah digital saya.',
-		en: 'I love learning new things, building small useful projects, and sharing what I learn. This website is my digital home.',
+	bidang: ['Bitcoin', 'Finance', 'Technology', 'Business'],
+	tagline: {
+		en: 'Understanding Money. Building the Future.',
+		id: 'Memahami Uang. Membangun Masa Depan.',
+	},
+	intro: {
+		en: 'Financial systems are evolving. I explore the intersection of Bitcoin, financial technology, AI, and business innovation to help individuals and organizations understand and navigate this transformation.',
+		id: 'Sistem keuangan terus berevolusi. Saya mendalami titik temu antara Bitcoin, teknologi keuangan, AI, dan inovasi bisnis untuk membantu individu dan organisasi memahami serta menavigasi transformasi ini.',
 	},
 };
 
-export const tautan = [
-	{ label: 'GitHub', url: 'https://github.com/aryoukrgit3' },
-	// { label: 'Instagram', url: 'https://instagram.com/namamu' },
-	// { label: 'LinkedIn', url: 'https://linkedin.com/in/namamu' },
-];
-
-export const nilai = [
-	{
-		judul: { id: 'Terus Belajar', en: 'Keep Learning' },
-		teks: {
-			id: 'Setiap hari adalah kesempatan untuk memahami sesuatu yang baru.',
-			en: 'Every day is a chance to understand something new.',
-		},
-	},
-	{
-		judul: { id: 'Membangun Nyata', en: 'Build for Real' },
-		teks: {
-			id: 'Ide menjadi berarti ketika diwujudkan menjadi sesuatu yang bisa dipakai.',
-			en: 'Ideas matter once they become something people can use.',
-		},
-	},
-	{
-		judul: { id: 'Berbagi Ilmu', en: 'Share Knowledge' },
-		teks: {
-			id: 'Apa yang saya pelajari, saya tulis agar bermanfaat untuk orang lain.',
-			en: 'I write down what I learn so it can help others too.',
-		},
-	},
-];
-
-export const keahlian = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Astro', 'Git', 'GitHub'];
-
-export const proyek = [
-	{
-		judul: { id: 'Website Pribadi', en: 'Personal Website' },
-		deskripsi: {
-			id: 'Situs ini sendiri: dua bahasa, responsif, dibuat dengan Astro dan di-host di GitHub Pages.',
-			en: 'This very site: bilingual, responsive, built with Astro and hosted on GitHub Pages.',
-		},
-		tag: ['Astro', 'CSS', 'GitHub Pages'],
-		url: 'https://github.com/aryoukrgit3/aryoukrgit3.github.io',
-	},
-	{
-		judul: { id: 'Proyek Berikutnya', en: 'Next Project' },
-		deskripsi: {
-			id: 'Tulis proyekmu di sini: apa yang dibuat dan apa yang kamu pelajari.',
-			en: 'Describe your project here: what you built and what you learned.',
-		},
-		tag: ['Ide'],
-		url: '',
-	},
-	{
-		judul: { id: 'Eksperimen', en: 'Experiments' },
-		deskripsi: {
-			id: 'Tempat untuk percobaan kecil, latihan, dan ide-ide yang sedang dikembangkan.',
-			en: 'A place for small experiments, exercises, and ideas in progress.',
-		},
-		tag: ['Belajar'],
-		url: '',
-	},
-];
-
-// Dipakai di halaman Tentang / About
+// 02. About Me
 export const tentang = {
-	pembuka: {
-		id: 'Saya senang membangun hal-hal kecil di web dan belajar dari setiap prosesnya. Website ini menjadi tempat saya mencatat perjalanan belajar, menyimpan proyek, dan berbagi tulisan.',
-		en: 'I enjoy building small things on the web and learning from every step of the process. This website is where I record my learning journey, keep my projects, and share my writing.',
+	paragraf: {
+		en: [
+			"I'm Aryo Utomo, S.E., a Bitcoin, Finance & Technology Strategist. My work sits where money, technology, and business meet: from Bitcoin and monetary systems to financial technology, AI, and entrepreneurship.",
+			'I focus on quality over quantity: meaningful connections, speaking invitations, advisory opportunities, strategic partnerships, and institutional clients.',
+		],
+		id: [
+			'Saya Aryo Utomo, S.E., seorang Strategis Bitcoin, Keuangan & Teknologi. Pekerjaan saya berada di titik temu antara uang, teknologi, dan bisnis: dari Bitcoin dan sistem moneter hingga teknologi keuangan, AI, dan kewirausahaan.',
+			'Saya mengutamakan kualitas, bukan kuantitas: koneksi yang bermakna, undangan sebagai pembicara, peluang advisori, kemitraan strategis, dan klien institusi.',
+		],
 	},
-	minat: {
-		id: ['Pengembangan web', 'Desain antarmuka', 'Open source', 'Menulis catatan belajar'],
-		en: ['Web development', 'Interface design', 'Open source', 'Writing learning notes'],
-	},
-	// Urutkan dari yang terbaru. Ganti dengan perjalananmu sendiri.
-	perjalanan: [
+	peran: [
 		{
-			waktu: { id: 'Desember 2026', en: 'December 2026' },
-			judul: { id: 'Meluncurkan website pribadi', en: 'Launched my personal website' },
-			keterangan: {
-				id: 'Membangun situs ini dengan Astro dan mempublikasikannya lewat GitHub Pages.',
-				en: 'Built this site with Astro and published it on GitHub Pages.',
+			judul: { en: 'Idea & Thinker', id: 'Pemikir & Gagasan' },
+			teks: {
+				en: 'Understanding money, financial systems, and Bitcoin.',
+				id: 'Memahami uang, sistem keuangan, dan Bitcoin.',
 			},
 		},
 		{
-			waktu: { id: '20XX', en: '20XX' },
-			judul: { id: 'Mulai belajar pemrograman', en: 'Started learning to code' },
-			keterangan: {
-				id: 'Ceritakan kapan dan bagaimana kamu mulai belajar.',
-				en: 'Tell the story of when and how you started.',
+			judul: { en: 'Strategist', id: 'Strategis' },
+			teks: {
+				en: 'Helping businesses understand Bitcoin treasury, financial technology, and AI.',
+				id: 'Membantu bisnis memahami Bitcoin treasury, teknologi keuangan, dan AI.',
+			},
+		},
+		{
+			judul: { en: 'Builder', id: 'Pembangun' },
+			teks: {
+				en: 'Building products, communities, and technology ecosystems.',
+				id: 'Membangun produk, komunitas, dan ekosistem teknologi.',
 			},
 		},
 	],
-	sedangDipelajari: {
-		id: ['Astro lebih dalam', 'TypeScript', 'Desain responsif'],
-		en: ['Astro in depth', 'TypeScript', 'Responsive design'],
-	},
 };
+
+// 03. Expertise
+export const keahlian = [
+	{
+		judul: { en: 'Bitcoin & Monetary Systems', id: 'Bitcoin & Sistem Moneter' },
+		teks: {
+			en: 'Bitcoin fundamentals, protocol, consensus mechanism, monetary history, self-custody, and Bitcoin treasury.',
+			id: 'Dasar-dasar Bitcoin, protokol, mekanisme konsensus, sejarah moneter, self-custody, dan Bitcoin treasury.',
+		},
+	},
+	{
+		judul: { en: 'Financial Technology & Treasury', id: 'Teknologi Keuangan & Treasury' },
+		teks: {
+			en: 'Financial systems, digital assets, treasury strategy, financial innovation, and business development.',
+			id: 'Sistem keuangan, aset digital, strategi treasury, inovasi keuangan, dan pengembangan bisnis.',
+		},
+	},
+	{
+		judul: { en: 'AI & Digital Transformation', id: 'AI & Transformasi Digital' },
+		teks: {
+			en: 'AI strategy, business process automation, data analytics, and digital business development.',
+			id: 'Strategi AI, otomasi proses bisnis, analitik data, dan pengembangan bisnis digital.',
+		},
+	},
+	{
+		judul: { en: 'Entrepreneurship & Business Growth', id: 'Kewirausahaan & Pertumbuhan Bisnis' },
+		teks: {
+			en: 'Startup development, strategic partnerships, growth marketing, and ecosystem building.',
+			id: 'Pengembangan startup, kemitraan strategis, growth marketing, dan membangun ekosistem.',
+		},
+	},
+];
+
+// 04. Projects & Portfolio — isi `url` kalau proyek punya website.
+export const proyek = [
+	{
+		nama: 'Bitcoin Treasury Indonesia',
+		posisi: { en: 'Bitcoin treasury advisory', id: 'Advisori Bitcoin treasury' },
+		tag: 'Bitcoin',
+		url: '',
+	},
+	{
+		nama: 'Bitcoin Horizon',
+		posisi: { en: 'Bitcoin research & intelligence platform', id: 'Platform riset & intelijen Bitcoin' },
+		tag: 'Research',
+		url: '',
+	},
+	{
+		nama: 'Zendz',
+		posisi: { en: 'Web3 wallet & community economy', id: 'Dompet Web3 & ekonomi komunitas' },
+		tag: 'Web3',
+		url: '',
+	},
+	{
+		nama: 'UsahaPilot.id',
+		posisi: { en: 'AI-powered business assistant for MSMEs (UMKM)', id: 'Asisten bisnis berbasis AI untuk UMKM' },
+		tag: 'AI',
+		url: '',
+	},
+	{
+		nama: 'PT Sobat Kreasi Indoraya',
+		posisi: { en: 'Business development & consulting', id: 'Pengembangan bisnis & konsultasi' },
+		tag: 'Consulting',
+		url: '',
+	},
+	{
+		nama: 'PT Lintas Batas Pembayaran',
+		posisi: { en: 'On-ramp / off-ramp payment aggregator', id: 'Agregator pembayaran on-ramp / off-ramp' },
+		tag: 'Payments',
+		url: '',
+	},
+];
+
+// Target market
+export const klien = [
+	{
+		judul: { en: 'HNWI & Family Offices', id: 'HNWI & Family Office' },
+		teks: { en: 'Bitcoin treasury, monetary strategy', id: 'Bitcoin treasury, strategi moneter' },
+	},
+	{
+		judul: { en: 'Corporates & Business Owners', id: 'Korporasi & Pemilik Bisnis' },
+		teks: { en: 'Treasury, financial innovation', id: 'Treasury, inovasi keuangan' },
+	},
+	{
+		judul: { en: 'Banks & Financial Institutions', id: 'Bank & Lembaga Keuangan' },
+		teks: { en: 'Bitcoin education, digital asset literacy', id: 'Edukasi Bitcoin, literasi aset digital' },
+	},
+	{
+		judul: { en: 'Startups & Technology Companies', id: 'Startup & Perusahaan Teknologi' },
+		teks: { en: 'AI, fintech, business development', id: 'AI, fintech, pengembangan bisnis' },
+	},
+	{
+		judul: { en: 'MSMEs & Entrepreneurs', id: 'UMKM & Wirausaha' },
+		teks: { en: 'AI automation, business efficiency', id: 'Otomasi AI, efisiensi bisnis' },
+	},
+	{
+		judul: { en: 'Universities & Communities', id: 'Universitas & Komunitas' },
+		teks: { en: 'Bitcoin education, seminars, workshops', id: 'Edukasi Bitcoin, seminar, workshop' },
+	},
+];
+
+// 05. Insights — kategori artikel
+export const kategoriInsights = [
+	{ en: 'Bitcoin & Future of Money', id: 'Bitcoin & Masa Depan Uang' },
+	{ en: 'Bitcoin Protocol & Network', id: 'Protokol & Jaringan Bitcoin' },
+	{ en: 'Bitcoin Treasury & Corporate Adoption', id: 'Bitcoin Treasury & Adopsi Korporat' },
+	{ en: 'Monetary System & Macroeconomics', id: 'Sistem Moneter & Makroekonomi' },
+	{ en: 'AI & Business Transformation', id: 'AI & Transformasi Bisnis' },
+	{ en: 'Entrepreneurship & Digital Economy', id: 'Kewirausahaan & Ekonomi Digital' },
+];
+
+// 06. Speaking & Collaboration
+export const kolaborasi = [
+	{
+		judul: { en: 'Speaking & Seminars', id: 'Pembicara & Seminar' },
+		teks: {
+			en: 'Keynotes, seminars, and workshops on Bitcoin, the future of money, and digital asset literacy.',
+			id: 'Keynote, seminar, dan workshop tentang Bitcoin, masa depan uang, dan literasi aset digital.',
+		},
+	},
+	{
+		judul: { en: 'Advisory', id: 'Advisori' },
+		teks: {
+			en: 'Strategic advisory on Bitcoin treasury, financial technology, and AI adoption.',
+			id: 'Advisori strategis tentang Bitcoin treasury, teknologi keuangan, dan adopsi AI.',
+		},
+	},
+	{
+		judul: { en: 'Strategic Partnership', id: 'Kemitraan Strategis' },
+		teks: {
+			en: 'Collaboration on products, communities, and technology ecosystems.',
+			id: 'Kolaborasi membangun produk, komunitas, dan ekosistem teknologi.',
+		},
+	},
+];

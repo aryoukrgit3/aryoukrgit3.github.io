@@ -1,36 +1,50 @@
 ---
 import { profil } from '../data/profil';
+import FormKontak from './FormKontak.astro';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
 	lang: Lang;
+	nomor?: string;
 }
-const { lang } = Astro.props;
+const { lang, nomor = '07' } = Astro.props;
 const tr = t(lang);
 ---
 
-<section id="kontak" class="kontak">
+<section id="contact" class="kontak">
 	<div class="wadah kontak-isi">
-		<div class="teks">
-			<span class="eyebrow">{tr('kontak.eyebrow')}</span>
-			<h2>{tr('kontak.judul')}</h2>
-			<p>{tr('kontak.teks')}</p>
-		</div>
-		<div class="kartu-email">
-			<span class="ikon" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<div class="kontak-info">
+		<span class="eyebrow"><span class="no">{nomor}</span>{tr('kontak.eyebrow')}</span>
+		<h2>{tr('kontak.judul')}</h2>
+		<p class="teks">{tr('kontak.teks')}</p>
+
+		<a class="tombol tombol-utama besar" href={profil.telegram.url} target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+				<path d="M21.9 4.6 18.7 19.7c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.6 13.5 1.9 12c-1-.3-1-1 .2-1.5L20.6 3.4c.9-.3 1.6.2 1.3 1.2Z"></path>
+			</svg>
+			{tr('kontak.telegram')}
+			<span class="handle">{profil.telegram.handle}</span>
+		</a>
+
+		<p class="lainnya">{tr('kontak.lainnya')}</p>
+		<div class="saluran">
+			<a href={profil.linkedin.url} target="_blank" rel="noopener">
+				<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9V21h-4V9Z"></path>
+				</svg>
+				LinkedIn {profil.linkedin.handle}
+			</a>
+			<a href={`mailto:${profil.email}`}>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<rect x="3" y="5" width="18" height="14" rx="2"></rect>
 					<path d="m3 7 9 6 9-6"></path>
 				</svg>
-			</span>
-			<a class="alamat" href={`mailto:${profil.email}`}>{profil.email}</a>
-			<div class="aksi">
-				<a class="tombol tombol-emas" href={`mailto:${profil.email}`}>{tr('kontak.kirim')}</a>
-				<button class="tombol tombol-garis" type="button" data-salin={profil.email} data-ok={tr('kontak.tersalin')}>
-					{tr('kontak.salin')}
-				</button>
-			</div>
+				{profil.email}
+			</a>
+			<button type="button" data-salin={profil.email} data-ok={tr('kontak.tersalin')}>{tr('kontak.salin')}</button>
 		</div>
+		</div>
+		<FormKontak lang={lang} />
 	</div>
 </section>
 
@@ -53,82 +67,113 @@ const tr = t(lang);
 	.kontak {
 		position: relative;
 		overflow: hidden;
-		padding-block: clamp(3.5rem, 8vw, 5.5rem);
+		padding-block: clamp(4.5rem, 10vw, 7rem);
 		color: #fff;
+		text-align: center;
 		background:
-			radial-gradient(circle at 90% 10%, rgb(245 183 0 / 0.28), transparent 45%),
-			radial-gradient(circle at 0% 100%, rgb(62 166 255 / 0.35), transparent 50%),
-			linear-gradient(135deg, var(--navy), var(--biru-tua));
+			radial-gradient(ellipse at 50% 0%, rgb(0 255 156 / 0.22), transparent 55%),
+			linear-gradient(180deg, var(--navy-2), var(--navy-dalam));
+	}
+	.kontak::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(0 255 156 / 0.07) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(0 255 156 / 0.07) 1px, transparent 1px);
+		background-size: 48px 48px;
+		mask-image: radial-gradient(ellipse at 50% 40%, #000, transparent 70%);
+		pointer-events: none;
 	}
 	.kontak-isi {
+		position: relative;
 		display: grid;
-		grid-template-columns: 1.1fr 1fr;
-		gap: 2.5rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4rem);
 		align-items: center;
+		text-align: left;
 	}
-	.eyebrow {
-		color: var(--emas-muda);
-	}
-	h2 {
-		font-size: clamp(2rem, 5vw, 3rem);
-		margin: 0 0 1rem;
-	}
-	.teks p {
-		margin: 0;
-		font-size: 1.08rem;
-		color: rgb(255 255 255 / 0.82);
-		max-width: 32rem;
-	}
-	.kartu-email {
-		padding: 2rem;
-		border-radius: 1.25rem;
-		background: rgb(255 255 255 / 0.07);
-		border: 1px solid rgb(255 255 255 / 0.15);
-		backdrop-filter: blur(6px);
-		text-align: center;
-	}
-	.ikon {
-		display: inline-grid;
-		place-items: center;
-		width: 3.5rem;
-		height: 3.5rem;
-		border-radius: 50%;
-		background: linear-gradient(135deg, var(--emas-muda), var(--emas));
-		color: var(--navy);
-		margin-bottom: 0.9rem;
-	}
-	.ikon svg {
-		width: 1.6rem;
-		height: 1.6rem;
-	}
-	.alamat {
-		display: block;
-		font-size: clamp(1.1rem, 3.5vw, 1.5rem);
-		font-weight: 800;
-		color: #fff;
-		text-decoration: none;
-		word-break: break-all;
-		margin-bottom: 1.25rem;
-	}
-	.alamat:hover {
-		color: var(--emas-muda);
-	}
-	.aksi {
+	.kontak-info {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		justify-content: center;
+		flex-direction: column;
+		align-items: flex-start;
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 900px) {
 		.kontak-isi {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			text-align: center;
 		}
-		.teks p {
-			margin-inline: auto;
+		.kontak-info {
+			align-items: center;
 		}
-		.kartu-email {
-			padding: 1.5rem 1.1rem;
+		.kontak-info .saluran {
+			justify-content: center;
 		}
+	}
+	.eyebrow {
+		color: var(--biru-muda);
+	}
+	h2 {
+		font-size: clamp(2rem, 5.5vw, 3.4rem);
+		font-weight: 800;
+		margin: 0 0 1rem;
+		max-width: 44rem;
+	}
+	.teks {
+		margin: 0 0 2.25rem;
+		max-width: 36rem;
+		font-size: 1.1rem;
+		color: rgb(255 255 255 / 0.78);
+	}
+	.besar {
+		padding: 1rem 1.75rem;
+		font-size: 1.05rem;
+		flex-wrap: wrap;
+	}
+	.handle {
+		font-weight: 500;
+		opacity: 0.85;
+	}
+	.lainnya {
+		margin: 2rem 0 0.75rem;
+		font-size: 0.85rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: rgb(255 255 255 / 0.5);
+	}
+	.saluran {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 0.6rem;
+	}
+	.saluran a,
+	.saluran button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.6rem 1rem;
+		border-radius: 0.6rem;
+		border: 1px solid rgb(255 255 255 / 0.18);
+		background: rgb(255 255 255 / 0.04);
+		color: #fff;
+		font: inherit;
+		font-size: 0.92rem;
+		font-weight: 600;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			border-color 0.2s,
+			background 0.2s;
+	}
+	.saluran a:hover,
+	.saluran button:hover {
+		border-color: var(--biru-muda);
+		background: rgb(0 255 156 / 0.1);
+	}
+	.saluran svg {
+		width: 1.05rem;
+		height: 1.05rem;
+		color: var(--biru-muda);
 	}
 </style>

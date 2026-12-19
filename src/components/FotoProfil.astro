@@ -1,0 +1,138 @@
+---
+import fs from 'node:fs';
+import Ilustrasi from './Ilustrasi.astro';
+import { profil } from '../data/profil';
+
+interface Props {
+	alt: string;
+}
+const { alt } = Astro.props;
+// Kalau public/images/profil.jpg ada, pakai foto asli. Kalau belum, pakai ilustrasi.
+const adaFoto = fs.existsSync(`./public${profil.foto}`);
+---
+
+<figure class="foto">
+	<div class="bingkai">
+		{
+			adaFoto ? (
+				<img src={profil.foto} alt={alt} width="423" height="428" loading="eager" fetchpriority="high" />
+			) : (
+				<Ilustrasi label={alt} class="isi-foto" />
+			)
+		}
+	</div>
+	<span class="sudut sudut-a" aria-hidden="true"></span>
+	<span class="sudut sudut-b" aria-hidden="true"></span>
+	<figcaption class="lencana lencana-a">
+		<span class="titik"></span>Bitcoin · Treasury
+	</figcaption>
+	<span class="lencana lencana-b" aria-hidden="true">
+		<span class="titik"></span>AI · Fintech
+	</span>
+</figure>
+
+<style>
+	.foto {
+		position: relative;
+		margin: 0;
+		width: 100%;
+		max-width: 400px;
+		aspect-ratio: 1 / 1;
+	}
+	.bingkai {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		border-radius: 1.5rem;
+		overflow: hidden;
+		border: 1px solid rgb(0 255 156 / 0.45);
+		box-shadow:
+			0 0 0 8px rgb(0 255 156 / 0.06),
+			0 30px 60px -20px rgb(0 0 0 / 0.7),
+			0 0 60px -10px rgb(0 255 156 / 0.35);
+		background: var(--navy-2);
+	}
+	.bingkai img,
+	.bingkai :global(.isi-foto) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 20%;
+	}
+	.bingkai::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background:
+			linear-gradient(to top, rgb(0 255 156 / 0.18), transparent 35%),
+			repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.06) 0 1px, transparent 1px 3px);
+	}
+	.sudut {
+		position: absolute;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-color: var(--emas);
+		border-style: solid;
+		pointer-events: none;
+	}
+	.sudut-a {
+		top: -0.75rem;
+		left: -0.75rem;
+		border-width: 2px 0 0 2px;
+		border-top-left-radius: 0.6rem;
+	}
+	.sudut-b {
+		bottom: -0.75rem;
+		right: -0.75rem;
+		border-width: 0 2px 2px 0;
+		border-bottom-right-radius: 0.6rem;
+	}
+	.lencana {
+		position: absolute;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.55rem 0.9rem;
+		border-radius: 0.65rem;
+		background: rgb(3 5 8 / 0.85);
+		backdrop-filter: blur(8px);
+		border: 1px solid rgb(0 255 156 / 0.35);
+		color: #fff;
+		font-size: 0.8rem;
+		font-weight: 700;
+		white-space: nowrap;
+		box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.7);
+		animation: melayang 6s ease-in-out infinite;
+	}
+	.lencana-a {
+		top: 12%;
+		right: -1.75rem;
+	}
+	.lencana-b {
+		bottom: 14%;
+		left: -1.75rem;
+		animation-delay: -3s;
+	}
+	.titik {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--biru-muda);
+		box-shadow: 0 0 10px var(--biru-muda);
+	}
+	@keyframes melayang {
+		50% {
+			transform: translateY(-8px);
+		}
+	}
+	@media (max-width: 520px) {
+		.lencana-a {
+			right: -0.5rem;
+		}
+		.lencana-b {
+			left: -0.5rem;
+		}
+	}
+</style>

@@ -2,6 +2,7 @@
 judul: Building a Personal Website with Astro and GitHub Pages
 deskripsi: A step-by-step note on making this site, from an empty folder to live on github.io.
 tanggal: 2026-12-18
+draft: true
 tag: [astro, github, web]
 ---
 

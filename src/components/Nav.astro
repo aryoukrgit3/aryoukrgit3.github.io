@@ -8,22 +8,24 @@ interface Props {
 }
 const { lang, alt } = Astro.props;
 const tr = t(lang);
+const home = rute.home[lang];
 
 const menu = [
-	{ label: tr('nav.home'), href: rute.home[lang] },
-	{ label: tr('nav.about'), href: rute.about[lang] },
-	{ label: tr('nav.blog'), href: rute.blog[lang] },
-	{ label: tr('nav.contact'), href: `${rute.home[lang]}#kontak` },
+	{ label: tr('nav.about'), href: `${home}#about` },
+	{ label: tr('nav.expertise'), href: `${home}#expertise` },
+	{ label: tr('nav.projects'), href: `${home}#projects` },
+	{ label: tr('nav.insights'), href: rute.insights[lang] },
+	{ label: tr('nav.speaking'), href: `${home}#speaking` },
+	{ label: tr('nav.contact'), href: `${home}#contact` },
 ];
 
 const path = Astro.url.pathname;
-const aktif = (href: string) =>
-	!href.includes('#') && (href === rute.home[lang] ? path === href : path.startsWith(href));
+const aktif = (href: string) => !href.includes('#') && path.startsWith(href);
 ---
 
 <header class="nav">
 	<div class="wadah nav-isi">
-		<a href={rute.home[lang]} class="logo">{profil.nama}<span>.</span></a>
+		<a href={home} class="logo">{profil.nama}<span>_</span></a>
 
 		<nav class="menu" data-menu aria-label="Menu">
 			{
@@ -42,11 +44,11 @@ const aktif = (href: string) =>
 				data-aktif={lang}
 				aria-label={tr('nav.switch')}
 				title={tr('nav.switch')}
-				hreflang={lang === 'id' ? 'en' : 'id'}
+				hreflang={lang === 'en' ? 'id' : 'en'}
 			>
 				<span class="knob" aria-hidden="true"></span>
-				<span class="opsi" data-kode="id">ID</span>
 				<span class="opsi" data-kode="en">EN</span>
+				<span class="opsi" data-kode="id">ID</span>
 			</a>
 			<button class="burger" type="button" data-menu-btn aria-expanded="false" aria-label={tr('nav.menu')}>
 				<span></span><span></span><span></span>
@@ -74,9 +76,9 @@ const aktif = (href: string) =>
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		background: rgb(255 255 255 / 0.9);
-		backdrop-filter: blur(10px);
-		border-bottom: 1px solid var(--line);
+		background: rgb(3 5 8 / 0.88);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid rgb(0 255 156 / 0.15);
 	}
 	.nav-isi {
 		display: flex;
@@ -85,38 +87,38 @@ const aktif = (href: string) =>
 		height: 4.25rem;
 	}
 	.logo {
-		font-size: 1.35rem;
+		font-size: 1.3rem;
 		font-weight: 800;
-		color: var(--biru-tua);
+		color: #fff;
 		text-decoration: none;
 		letter-spacing: -0.02em;
+		white-space: nowrap;
 	}
 	.logo span {
-		color: var(--emas);
+		color: var(--biru-muda);
 	}
 	.menu {
 		display: flex;
-		gap: 0.35rem;
+		gap: 0.2rem;
 		margin-left: auto;
 	}
 	.menu a {
-		padding: 0.45rem 0.9rem;
-		border-radius: 999px;
-		color: var(--text);
+		padding: 0.45rem 0.8rem;
+		border-radius: 0.5rem;
+		color: rgb(255 255 255 / 0.78);
 		text-decoration: none;
 		font-weight: 600;
-		font-size: 0.95rem;
+		font-size: 0.92rem;
 		transition:
 			background 0.2s,
 			color 0.2s;
 	}
 	.menu a:hover {
-		background: #eaf2ff;
-		color: var(--biru);
+		color: #fff;
+		background: rgb(0 255 156 / 0.12);
 	}
 	.menu a[aria-current='page'] {
-		background: var(--biru);
-		color: #fff;
+		color: var(--biru-muda);
 	}
 	.kanan {
 		display: flex;
@@ -130,12 +132,12 @@ const aktif = (href: string) =>
 		display: inline-grid;
 		grid-template-columns: 1fr 1fr;
 		width: 5.5rem;
-		height: 2.25rem;
+		height: 2.2rem;
 		padding: 3px;
 		border-radius: 999px;
-		background: var(--navy);
+		background: rgb(255 255 255 / 0.06);
 		text-decoration: none;
-		box-shadow: inset 0 0 0 2px rgb(245 183 0 / 0.5);
+		box-shadow: inset 0 0 0 1px rgb(0 255 156 / 0.45);
 	}
 	.knob {
 		position: absolute;
@@ -144,31 +146,31 @@ const aktif = (href: string) =>
 		width: calc(50% - 3px);
 		height: calc(100% - 6px);
 		border-radius: 999px;
-		background: linear-gradient(135deg, var(--emas-muda), var(--emas));
+		background: linear-gradient(135deg, var(--biru-muda), var(--biru));
 		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	}
-	.saklar[data-aktif='en'] .knob {
+	.saklar[data-aktif='id'] .knob {
 		transform: translateX(100%);
 	}
 	.saklar:hover .knob {
-		box-shadow: 0 0 12px rgb(245 183 0 / 0.8);
+		box-shadow: 0 0 14px rgb(0 255 156 / 0.8);
 	}
 	.opsi {
 		position: relative;
 		display: grid;
 		place-items: center;
-		font-size: 0.78rem;
+		font-size: 0.76rem;
 		font-weight: 800;
-		letter-spacing: 0.05em;
-		color: rgb(255 255 255 / 0.75);
+		letter-spacing: 0.06em;
+		color: rgb(255 255 255 / 0.6);
 		transition: color 0.3s;
 	}
-	.saklar[data-aktif='id'] [data-kode='id'],
-	.saklar[data-aktif='en'] [data-kode='en'] {
-		color: var(--navy);
+	.saklar[data-aktif='en'] [data-kode='en'],
+	.saklar[data-aktif='id'] [data-kode='id'] {
+		color: #fff;
 	}
 
-	/* Burger (HP) */
+	/* Burger (layar kecil) */
 	.burger {
 		display: none;
 		flex-direction: column;
@@ -176,17 +178,17 @@ const aktif = (href: string) =>
 		gap: 5px;
 		width: 2.5rem;
 		height: 2.5rem;
-		padding: 0 0.55rem;
-		border: 1px solid var(--line);
+		padding: 0 0.6rem;
+		border: 1px solid rgb(255 255 255 / 0.2);
 		border-radius: 0.6rem;
-		background: var(--surface);
+		background: transparent;
 		cursor: pointer;
 	}
 	.burger span {
 		display: block;
 		height: 2px;
 		border-radius: 2px;
-		background: var(--biru-tua);
+		background: #fff;
 		transition:
 			transform 0.25s,
 			opacity 0.25s;
@@ -201,7 +203,7 @@ const aktif = (href: string) =>
 		transform: translateY(-7px) rotate(-45deg);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 1000px) {
 		.kanan {
 			margin-left: auto;
 		}
@@ -214,19 +216,18 @@ const aktif = (href: string) =>
 			left: 0;
 			right: 0;
 			flex-direction: column;
-			gap: 0.25rem;
+			gap: 0.15rem;
 			padding: 0.75rem 1.25rem 1.25rem;
-			background: var(--surface);
-			border-bottom: 1px solid var(--line);
-			box-shadow: var(--bayang);
+			background: var(--navy);
+			border-bottom: 1px solid rgb(0 255 156 / 0.15);
+			box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.6);
 			display: none;
 		}
 		.menu[data-buka] {
 			display: flex;
 		}
 		.menu a {
-			padding: 0.75rem 1rem;
-			border-radius: 0.6rem;
+			padding: 0.8rem 1rem;
 		}
 	}
 </style>
