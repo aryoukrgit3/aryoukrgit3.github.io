@@ -3,27 +3,50 @@ import Layout from '../layouts/Layout.astro';
 import { profil } from '../data/profil';
 ---
 
-<Layout title={`Halaman tidak ditemukan · ${profil.nama}`}>
-	<div class="kosong">
-		<p class="kode">404</p>
-		<h1>Halaman tidak ditemukan</h1>
-		<p>Halaman yang kamu cari mungkin sudah dipindah atau tidak pernah ada.</p>
-		<a href="/">← Kembali ke beranda</a>
-	</div>
+<Layout lang="id" title={`404 · ${profil.nama}`} alt="/en/">
+	<section class="kosong">
+		<div class="wadah">
+			<p class="kode">404</p>
+			<h1>Halaman tidak ditemukan</h1>
+			<p class="en">Page not found</p>
+			<p>Halaman yang kamu cari mungkin sudah dipindah atau tidak pernah ada.</p>
+			<div class="aksi">
+				<a class="tombol tombol-biru" href="/">← Beranda</a>
+				<a class="tombol tombol-emas" href="/en/">← Home (English)</a>
+			</div>
+		</div>
+	</section>
 </Layout>
 
 <style>
 	.kosong {
 		text-align: center;
-		padding: 3rem 0;
+		padding-block: 5rem;
 	}
 	.kode {
-		font-size: 4rem;
-		font-weight: 800;
 		margin: 0;
-		color: var(--accent);
+		font-size: clamp(5rem, 18vw, 8rem);
+		font-weight: 900;
+		line-height: 1;
+		background: linear-gradient(135deg, var(--biru), var(--emas));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
 	h1 {
-		margin: 0 0 0.5rem;
+		margin: 0.5rem 0 0;
+		color: var(--biru-tua);
+	}
+	.en {
+		margin: 0 0 1rem;
+		color: var(--muted);
+		font-style: italic;
+	}
+	.aksi {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		justify-content: center;
+		margin-top: 1.5rem;
 	}
 </style>

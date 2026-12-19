@@ -1,0 +1,12 @@
+---
+import BlogTulisan from '../../views/BlogTulisan.astro';
+import { ambilTulisan, slugDari } from '../../lib/blog';
+
+export async function getStaticPaths() {
+	const semua = await ambilTulisan('id');
+	return semua.map((tulisan) => ({ params: { slug: slugDari(tulisan.id) }, props: { tulisan } }));
+}
+const { tulisan } = Astro.props;
+---
+
+<BlogTulisan lang="id" tulisan={tulisan} />

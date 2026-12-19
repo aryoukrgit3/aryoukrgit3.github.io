@@ -1,24 +1,28 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatTanggal } from '../lib/blog';
+import { formatTanggal, slugDari } from '../lib/blog';
+import { ruteTulisan, t, type Lang } from '../i18n/ui';
 
 interface Props {
+	lang: Lang;
 	tulisan: CollectionEntry<'blog'>[];
 }
-const { tulisan } = Astro.props;
+const { lang, tulisan } = Astro.props;
+const tr = t(lang);
 ---
 
 {
 	tulisan.length === 0 ? (
-		<p class="kosong">Belum ada tulisan.</p>
+		<p class="kosong">{tr('blog.kosong')}</p>
 	) : (
 		<ul class="daftar">
-			{tulisan.map((t) => (
+			{tulisan.map((p) => (
 				<li>
-					<a href={`/blog/${t.id}/`}>
-						<time datetime={t.data.tanggal.toISOString()}>{formatTanggal(t.data.tanggal)}</time>
-						<h3>{t.data.judul}</h3>
-						<p>{t.data.deskripsi}</p>
+					<a href={ruteTulisan(lang, slugDari(p.id))}>
+						<time datetime={p.data.tanggal.toISOString()}>{formatTanggal(p.data.tanggal, lang)}</time>
+						<h3>{p.data.judul}</h3>
+						<p>{p.data.deskripsi}</p>
+						<span class="baca">{tr('blog.baca')}</span>
 					</a>
 				</li>
 			))}
@@ -32,33 +36,49 @@ const { tulisan } = Astro.props;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.75rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: 1.25rem;
 	}
 	.daftar a {
-		display: block;
-		padding: 1rem 1.25rem;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 1.5rem;
 		border: 1px solid var(--line);
-		border-radius: 0.75rem;
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: inherit;
 		text-decoration: none;
+		transition:
+			transform 0.2s,
+			box-shadow 0.2s,
+			border-color 0.2s;
 	}
 	.daftar a:hover {
-		border-color: var(--accent);
+		transform: translateY(-4px);
+		box-shadow: var(--bayang);
+		border-color: var(--biru-terang);
 	}
 	time {
 		font-size: 0.8rem;
+		font-weight: 600;
 		color: var(--muted);
 	}
 	h3 {
-		margin: 0.15rem 0 0.3rem;
-		font-size: 1.05rem;
-		color: var(--accent);
+		margin: 0.35rem 0 0.5rem;
+		font-size: 1.15rem;
+		color: var(--biru-tua);
 	}
 	p {
-		margin: 0;
+		margin: 0 0 1rem;
 		color: var(--muted);
 		font-size: 0.95rem;
+		flex: 1;
+	}
+	.baca {
+		font-weight: 700;
+		font-size: 0.9rem;
+		color: var(--biru);
 	}
 	.kosong {
 		color: var(--muted);

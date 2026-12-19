@@ -1,0 +1,134 @@
+---
+import { profil } from '../data/profil';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<section id="kontak" class="kontak">
+	<div class="wadah kontak-isi">
+		<div class="teks">
+			<span class="eyebrow">{tr('kontak.eyebrow')}</span>
+			<h2>{tr('kontak.judul')}</h2>
+			<p>{tr('kontak.teks')}</p>
+		</div>
+		<div class="kartu-email">
+			<span class="ikon" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<rect x="3" y="5" width="18" height="14" rx="2"></rect>
+					<path d="m3 7 9 6 9-6"></path>
+				</svg>
+			</span>
+			<a class="alamat" href={`mailto:${profil.email}`}>{profil.email}</a>
+			<div class="aksi">
+				<a class="tombol tombol-emas" href={`mailto:${profil.email}`}>{tr('kontak.kirim')}</a>
+				<button class="tombol tombol-garis" type="button" data-salin={profil.email} data-ok={tr('kontak.tersalin')}>
+					{tr('kontak.salin')}
+				</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-salin]').forEach((b) => {
+		b.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(b.dataset.salin ?? '');
+				const asli = b.textContent;
+				b.textContent = b.dataset.ok ?? '✓';
+				setTimeout(() => (b.textContent = asli), 2000);
+			} catch {
+				window.location.href = `mailto:${b.dataset.salin}`;
+			}
+		});
+	});
+</script>
+
+<style>
+	.kontak {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(3.5rem, 8vw, 5.5rem);
+		color: #fff;
+		background:
+			radial-gradient(circle at 90% 10%, rgb(245 183 0 / 0.28), transparent 45%),
+			radial-gradient(circle at 0% 100%, rgb(62 166 255 / 0.35), transparent 50%),
+			linear-gradient(135deg, var(--navy), var(--biru-tua));
+	}
+	.kontak-isi {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: 2.5rem;
+		align-items: center;
+	}
+	.eyebrow {
+		color: var(--emas-muda);
+	}
+	h2 {
+		font-size: clamp(2rem, 5vw, 3rem);
+		margin: 0 0 1rem;
+	}
+	.teks p {
+		margin: 0;
+		font-size: 1.08rem;
+		color: rgb(255 255 255 / 0.82);
+		max-width: 32rem;
+	}
+	.kartu-email {
+		padding: 2rem;
+		border-radius: 1.25rem;
+		background: rgb(255 255 255 / 0.07);
+		border: 1px solid rgb(255 255 255 / 0.15);
+		backdrop-filter: blur(6px);
+		text-align: center;
+	}
+	.ikon {
+		display: inline-grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 50%;
+		background: linear-gradient(135deg, var(--emas-muda), var(--emas));
+		color: var(--navy);
+		margin-bottom: 0.9rem;
+	}
+	.ikon svg {
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+	.alamat {
+		display: block;
+		font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+		font-weight: 800;
+		color: #fff;
+		text-decoration: none;
+		word-break: break-all;
+		margin-bottom: 1.25rem;
+	}
+	.alamat:hover {
+		color: var(--emas-muda);
+	}
+	.aksi {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		justify-content: center;
+	}
+	@media (max-width: 760px) {
+		.kontak-isi {
+			grid-template-columns: 1fr;
+			text-align: center;
+		}
+		.teks p {
+			margin-inline: auto;
+		}
+		.kartu-email {
+			padding: 1.5rem 1.1rem;
+		}
+	}
+</style>

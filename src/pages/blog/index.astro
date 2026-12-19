@@ -1,26 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import DaftarTulisan from '../../components/DaftarTulisan.astro';
-import { profil } from '../../data/profil';
-import { ambilTulisan } from '../../lib/blog';
-
-const tulisan = await ambilTulisan();
+import BlogDaftar from '../../views/BlogDaftar.astro';
 ---
 
-<Layout title={`Blog · ${profil.nama}`} description="Catatan belajar dan cerita proyek.">
-	<h1>Blog</h1>
-	<p class="sub">Catatan belajar, cerita proyek, dan hal-hal yang menurutku menarik.</p>
-	<DaftarTulisan tulisan={tulisan} />
-</Layout>
-
-<style>
-	h1 {
-		font-size: 2rem;
-		letter-spacing: -0.02em;
-		margin: 0 0 0.4rem;
-	}
-	.sub {
-		color: var(--muted);
-		margin: 0 0 2rem;
-	}
-</style>
+<BlogDaftar lang="id" />

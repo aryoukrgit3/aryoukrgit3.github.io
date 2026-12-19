@@ -1,11 +1,20 @@
 import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/ui';
 
-/** Semua tulisan yang bukan draft, urut dari terbaru. */
-export async function ambilTulisan() {
-	const semua = await getCollection('blog', ({ data }) => !data.draft);
+/** Semua tulisan (bukan draft) untuk satu bahasa, urut dari terbaru. */
+export async function ambilTulisan(lang: Lang) {
+	const semua = await getCollection('blog', ({ id, data }) => id.startsWith(`${lang}/`) && !data.draft);
 	return semua.sort((a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf());
 }
 
-export function formatTanggal(d: Date) {
-	return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+/** "id/judul-tulisan" → "judul-tulisan" */
+export const slugDari = (id: string) => id.split('/').slice(1).join('/');
+
+export function formatTanggal(d: Date, lang: Lang) {
+	return d.toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC',
+	});
 }

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import DaftarTulisan from '../components/DaftarTulisan.astro';
+import { profil } from '../data/profil';
+import { ambilTulisan } from '../lib/blog';
+import { lain, rute, t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const tulisan = await ambilTulisan(lang);
+---
+
+<Layout lang={lang} title={`Blog · ${profil.nama}`} description={tr('blog.sub')} alt={rute.blog[lain(lang)]}>
+	<KepalaHalaman eyebrow={tr('blog.eyebrow')} judul="Blog" sub={tr('blog.sub')} />
+	<section class="bagian">
+		<div class="wadah">
+			<DaftarTulisan lang={lang} tulisan={tulisan} />
+		</div>
+	</section>
+</Layout>

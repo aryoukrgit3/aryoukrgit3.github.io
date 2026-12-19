@@ -45,7 +45,7 @@ Sekitar satu menit kemudian, situsnya online. 🎉
 
 ## Cara menambah tulisan baru
 
-Cukup buat file Markdown baru di folder `src/content/blog/`, isi bagian atasnya (judul, deskripsi, tanggal), lalu commit dan push. Halaman blog akan terbarui otomatis.
+Cukup buat file Markdown baru di folder `src/content/blog/id/` (dan `src/content/blog/en/` untuk versi Inggris, dengan nama file yang sama), isi bagian atasnya (judul, deskripsi, tanggal), lalu commit dan push. Halaman blog akan terbarui otomatis.
 
 ## Selanjutnya
 

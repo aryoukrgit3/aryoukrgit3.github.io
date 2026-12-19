@@ -1,0 +1,94 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import Kontak from '../components/Kontak.astro';
+import { profil } from '../data/profil';
+import { formatTanggal, slugDari } from '../lib/blog';
+import { lain, rute, ruteTulisan, t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	tulisan: CollectionEntry<'blog'>;
+}
+const { lang, tulisan } = Astro.props;
+const tr = t(lang);
+const { Content } = await render(tulisan);
+
+// Tombol switch: ke terjemahan tulisan ini kalau ada, kalau tidak ke daftar blog.
+const slug = slugDari(tulisan.id);
+const lainLang = lain(lang);
+const terjemahan = (await getCollection('blog')).find((p) => p.id === `${lainLang}/${slug}` && !p.data.draft);
+const alt = terjemahan ? ruteTulisan(lainLang, slug) : rute.blog[lainLang];
+---
+
+<Layout lang={lang} title={`${tulisan.data.judul} · ${profil.nama}`} description={tulisan.data.deskripsi} alt={alt}>
+	<KepalaHalaman judul={tulisan.data.judul} sub={tulisan.data.deskripsi}>
+		<p class="meta">
+			<time datetime={tulisan.data.tanggal.toISOString()}>{formatTanggal(tulisan.data.tanggal, lang)}</time>
+			{tulisan.data.tag.map((x) => <span class="tag">#{x}</span>)}
+		</p>
+	</KepalaHalaman>
+
+	<article class="bagian">
+		<div class="wadah wadah-sempit">
+			<a href={rute.blog[lang]} class="kembali">{tr('blog.kembali')}</a>
+			<div class="isi">
+				<Content />
+			</div>
+		</div>
+	</article>
+
+	<Kontak lang={lang} />
+</Layout>
+
+<style>
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 1.25rem 0 0;
+		font-size: 0.9rem;
+	}
+	.tag {
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		background: rgb(245 183 0 / 0.2);
+		color: var(--emas-muda);
+		font-weight: 700;
+		font-size: 0.8rem;
+	}
+	.kembali {
+		display: inline-block;
+		font-weight: 700;
+		text-decoration: none;
+		margin-bottom: 1.5rem;
+	}
+	.isi {
+		font-size: 1.06rem;
+	}
+	.isi :global(h2) {
+		margin-top: 2.25rem;
+		color: var(--biru-tua);
+	}
+	.isi :global(pre) {
+		padding: 1rem 1.1rem;
+		border-radius: 0.75rem;
+		overflow-x: auto;
+		font-size: 0.88rem;
+	}
+	.isi :global(code:not(pre code)) {
+		padding: 0.1rem 0.4rem;
+		border-radius: 0.35rem;
+		background: #eaf2ff;
+		color: var(--biru-tua);
+		font-size: 0.88em;
+	}
+	.isi :global(li) {
+		margin-bottom: 0.5rem;
+	}
+	.isi :global(strong) {
+		color: var(--biru-tua);
+	}
+</style>
